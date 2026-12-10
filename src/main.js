@@ -7,6 +7,7 @@ const MOODS = {
   curious: { label: 'Curious', glyph: '?', hint: 'Tell me more' },
   stuck: { label: 'Stuck', glyph: '↯', hint: 'I lost the thread' },
 }
+const COMPETITION_QUESTION = 'Should we go deeper, move on, or pause?'
 
 const app = document.querySelector('#app')
 const params = new URLSearchParams(location.search)
@@ -76,7 +77,7 @@ app.innerHTML = `
 
   <section class="control-deck" ${displayMode || hostMode ? 'hidden' : ''}>
     <div class="prompt-block">
-      <p class="eyebrow">YOUR SIGNAL</p>
+      <p class="eyebrow">1 · PICK THE CLOSEST SIGNAL</p>
       <h2 data-question>${DEFAULT_QUESTION}</h2>
     </div>
     <form id="pulse-actions" class="pulse-form">
@@ -118,6 +119,16 @@ app.innerHTML = `
       <p role="status" data-host-auth-status>The code stays in this browser session and is sent only to the protected room action.</p>
     </form>
     <div class="host-controls" data-host-controls ${hostAuthorized ? '' : 'hidden'}>
+      <details class="competition-guide" open>
+        <summary>Competition run · 90-second cue</summary>
+        <ol>
+          <li><b>Set the question.</b> Load the competition cue below.</li>
+          <li><b>Invite the room.</b> Put Display on screen and ask attendees to scan.</li>
+          <li><b>Show the signal.</b> Watch Spark, Curious, and Stuck update live.</li>
+          <li><b>Prove control.</b> Hold/reveal results, pause/reopen, then clear or reset.</li>
+        </ol>
+        <button type="button" class="host-primary" data-load-competition>Load “Should we go deeper, move on, or pause?”</button>
+      </details>
       <form class="question-control" data-question-form>
         <label><span>Live question</span><input name="question" maxlength="140" required /></label>
         <button class="host-primary" type="submit">Update question</button>
@@ -199,6 +210,10 @@ authForm?.addEventListener('submit', async (event) => {
 document.querySelector('[data-question-form]')?.addEventListener('submit', async (event) => {
   event.preventDefault()
   await runHostAction('Updating question…', () => store.updateQuestion(new FormData(event.currentTarget).get('question'), activeHostCode))
+})
+
+document.querySelector('[data-load-competition]')?.addEventListener('click', async () => {
+  await runHostAction('Loading competition cue…', () => store.updateQuestion(COMPETITION_QUESTION, activeHostCode))
 })
 
 document.querySelectorAll('[data-host-action]').forEach((button) => button.addEventListener('click', async () => {
