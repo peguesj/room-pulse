@@ -6,6 +6,7 @@
 - Source commit: `289d568f9a15`
 - Built artifact digest: `650fcdb34a0397ceb7fd33a56fa574c7dd63e59523a84ed777037d772e283e30`
 - Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/289d568f9a15-650fcdb34a03`
+- Field-operations evidence release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/45eeacd2bcd3-10708323b1b5` (content-manifest digest `10708323b1b52a02cf942a254de6ac0ce1db7997a50ade4e71ef5a9fdb36b7bd`; application bytes retained, Field Operations notebook advanced to evidence commit `45eeacd2bcd3`)
 - Supabase endpoint: `https://supabase-staging.vantage.3vs.io`
 - Qualifying features: Database and Realtime; RLS and protected host RPCs are also active.
 - Realtime DELETE migration: `3bd211a81740d9f489889c0b7bdca9f08730b5bb5dd283cb8e948b101d1608f6`

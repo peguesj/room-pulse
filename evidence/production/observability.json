@@ -5,7 +5,8 @@
   "axes": {
     "process": {
       "host": "3vs-do",
-      "release": "/var/www/vhosts/fullsend.lgtm.build/pulse-releases/289d568f9a15-650fcdb34a03",
+      "release": "/var/www/vhosts/fullsend.lgtm.build/pulse-releases/45eeacd2bcd3-10708323b1b5",
+      "releaseCutoverObservedAt": "2026-12-10T22:26:35Z",
       "containers": [
         {
           "name": "/vws-supabase-db",
@@ -31,6 +32,7 @@
     },
     "endpoint": {
       "origin": "https://pulse.lgtm.build/",
+      "postCutoverObservedAt": "2026-12-10T22:26:35Z",
       "addresses": [
         "68.183.24.135"
       ],
@@ -88,6 +90,7 @@
     },
     "telemetry": {
       "supabaseOrigin": "https://supabase-staging.vantage.3vs.io",
+      "directDatabaseRefreshObservedAt": "2026-12-10T22:26:35Z",
       "publicRoomReadStatus": 200,
       "publicRoomRows": 1,
       "realtimePublicationTables": 2,
