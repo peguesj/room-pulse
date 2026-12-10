@@ -1,0 +1,28 @@
+{
+  "schema": "room-pulse.atlas-browser/1",
+  "observedAt": "2026-12-10T20:56:29.439Z",
+  "checks": [
+    {
+      "name": "mounted five-surface workbench",
+      "status": "passed"
+    },
+    {
+      "name": "library search, hotspot, export and context",
+      "status": "passed"
+    },
+    {
+      "name": "deep link, history, branch and denied authority",
+      "status": "passed"
+    },
+    {
+      "name": "mobile and keyboard",
+      "status": "passed"
+    },
+    {
+      "name": "cold file offline load",
+      "status": "passed"
+    }
+  ],
+  "network": [],
+  "errors": []
+}

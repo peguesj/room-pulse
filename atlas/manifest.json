@@ -1,0 +1,19 @@
+{
+  "schema": "visual-atlas/1",
+  "projectId": "room-pulse",
+  "atlasVersion": "1.0.0",
+  "artifact": "standalone.html",
+  "surfaces": ["library", "journeys", "kit", "access", "coverage"],
+  "devices": [
+    {"id":"desktop","label":"Display","width":1512,"height":982},
+    {"id":"mobile","label":"Phone","width":390,"height":844}
+  ],
+  "personas": ["participant", "host", "public", "revoked"],
+  "fixtures": [
+    {"id":"synthetic-room-alpha","synthetic":true,"scope":"alpha"},
+    {"id":"revoked-host-rhea","synthetic":true,"scope":"alpha","role":"revoked"}
+  ],
+  "screens": ["participant-empty","participant-submitting","participant-success","participant-reconnect","display-empty","display-populated","display-hidden","host-dashboard","host-question","host-reveal","host-reset","access-denied"],
+  "journeys": ["audience-pulse","host-reveal-flow","room-reset-flow"],
+  "components": ["pulse-pad","distribution-rail","status-mark","join-dock","operator-gate"]
+}
