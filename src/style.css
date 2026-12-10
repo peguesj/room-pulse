@@ -24,9 +24,9 @@ a { color: inherit; }
 body[data-dominant='spark'] .signal-field { background: radial-gradient(circle at 65% 35%, var(--spark), transparent 25%); }
 body[data-dominant='stuck'] .signal-field { background: radial-gradient(circle at 65% 35%, var(--stuck), transparent 25%); }
 .topline, .footer { min-height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 4vw, 64px); border-bottom: 1px solid var(--line); font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
-.wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.wordmark { min-height: 44px; display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .view-nav { display: flex; gap: 6px; align-items: center; }
-.view-nav a { padding: 8px 10px; color: rgba(244,241,232,.6); text-decoration: none; border: 1px solid transparent; }
+.view-nav a { min-height: 44px; padding: 8px 10px; display: inline-flex; align-items: center; color: rgba(244,241,232,.6); text-decoration: none; border: 1px solid transparent; }
 .view-nav a[aria-current='page'] { color: var(--paper); border-color: var(--line); }
 .status-mark { width: 8px; height: 8px; display: inline-block; }
 .status-mark.is-live { border-radius: 50%; background: #6effa2; box-shadow: 0 0 0 5px rgba(110,255,162,.12); animation: ping 2s infinite; }
@@ -100,11 +100,11 @@ h2 { font-size: clamp(28px, 3vw, 48px); line-height: .98; letter-spacing: -.045e
 .host-action-grid button:hover { background: rgba(244,241,232,.08); }
 .host-action-grid button.danger { color: #ff9ca7; border-color: rgba(255,111,115,.55); }
 .host-links { display: flex; gap: 24px; align-items: center; }
-.host-links a { text-decoration: none; border-bottom: 1px solid currentColor; }
+.host-links a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-bottom: 1px solid currentColor; }
 .text-button, .footer button { border: 0; border-bottom: 1px solid currentColor; padding: 5px 0; background: none; color: var(--paper); cursor: pointer; }
 .footer { border-top: 1px solid var(--line); border-bottom: 0; }
 .footer-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px 22px; }
-.footer a { text-decoration: none; }
+.footer a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
 @keyframes ping { 50% { box-shadow: 0 0 0 9px rgba(110,255,162,0); } }
 
 @media (max-width: 760px) {
