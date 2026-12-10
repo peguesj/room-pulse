@@ -24,7 +24,7 @@
   "gates": [
     {"id":"source-integrity","status":"passed","approval":"preauthorized","evidence":["git:415db92a4e12"]},
     {"id":"product-completeness","status":"passed","approval":"preauthorized","evidence":["evidence/production/acceptance.json"]},
-    {"id":"supabase-schema-security","status":"passed","approval":"preauthorized","evidence":["supabase/schema.sql","supabase/migrations/202612102118_realtime_delete_rows.sql"]},
+    {"id":"supabase-schema-security","status":"passed","approval":"preauthorized","evidence":["supabase/schema.sql","supabase/migrations/202612102118_realtime_delete_rows.sql","evidence/production/security.json"]},
     {"id":"remote-runtime-ownership","status":"passed","approval":"preauthorized","evidence":["evidence/remote-fieldops-discovery.md","evidence/production/deployment-receipt.md"]},
     {"id":"deployment","status":"passed","approval":"preauthorized","evidence":["https://pulse.lgtm.build/","evidence/production/deployment-receipt.md"]},
     {"id":"realtime-cross-client","status":"passed","approval":"preauthorized","evidence":["evidence/production/acceptance.json"]},

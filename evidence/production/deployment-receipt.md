@@ -12,6 +12,7 @@
 - Production browser acceptance: `evidence/production/acceptance.json` — passed.
 - Production responsive/accessibility audit: `evidence/production/quality.json` — passed across mobile participant, desktop participant, wide display, and mobile host authentication.
 - Production observability receipt: `evidence/production/observability.json` — process, endpoint, and Supabase telemetry axes passed independently.
+- Production security receipt: `evidence/production/security.json` — private verifier reads, invalid host RPCs, and direct anonymous mutations were denied without changing room state; rejected UI authorization kept controls hidden.
 - Published companion artifacts: Visual Atlas, IDFW manifest, and field-operations notebook — HTTP 200.
 - TLS, HTTP-to-HTTPS routing, CSP, frame denial, MIME sniffing denial, and no-store HTML caching were observed on the public origin.
 - No private host code, service-role key, or DNS credential is recorded in this receipt or the client bundle.

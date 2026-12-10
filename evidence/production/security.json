@@ -1,0 +1,27 @@
+{
+  "schema": "room-pulse.production-security/1",
+  "observedAt": "2026-12-10T21:20:40.825Z",
+  "status": "passed",
+  "origin": "https://pulse.lgtm.build/",
+  "supabaseOrigin": "https://supabase-staging.vantage.3vs.io",
+  "checks": {
+    "privateVerifierTableRead": {
+      "status": 401,
+      "denied": true
+    },
+    "wrongHostRpc": {
+      "status": 400,
+      "denied": true
+    },
+    "anonymousDirectMutation": {
+      "status": 401,
+      "returnedRows": 0,
+      "changedState": false
+    },
+    "hostUiWrongCode": {
+      "controlsVisible": false,
+      "rejectionVisible": true
+    }
+  },
+  "secretsRecorded": false
+}
