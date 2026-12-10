@@ -1,0 +1,43 @@
+{
+  "schema": "room-pulse.shooting-range-review/1",
+  "status": "passed",
+  "reviewModel": "authenticated external evidence review",
+  "publication": {
+    "fullsendSourceCommit": "4c125f52a13ea0a51389e795b1655d19208d670b",
+    "release": "969de29d2e07178dbe70b33c",
+    "archiveSha256": "969de29d2e07178dbe70b33cbf1584dfe543b367849ef4ffb597f3299edcabd6",
+    "manifestSha256": "d0610e189a8660fd925bbd06598388c5625f10e41a06a1374dc697adce02298c",
+    "previousReleaseRetained": true,
+    "frontBytesChanged": false
+  },
+  "candidate": {
+    "sourceRevision": "289d568f9a1588604260c48d0524c0593653ba49",
+    "evidenceCommit": "7b6e350fa5ff9eb4f80e20eb67d0ecfc7254cabe",
+    "targetSha256": "7cfcdfa895466ddae30c01db55d78b347c426ca4a10784d7da21a675bfbab971",
+    "externalReceiptId": "bedfb25bcbe708ab078b92145ed90fdc"
+  },
+  "custody": {
+    "remoteReceiptCommit": "3388dfab328802c5752a986d92c5379a7223f7ab",
+    "remoteReceiptPath": "receipts/fullsend-room-pulse-external-review-release.json"
+  },
+  "hostedReadback": {
+    "passed": true,
+    "receiptSha256": "c438e4dfe444e063174b6665ec5523d423f45cc4bce122c4f7f7314891ab1428",
+    "authenticatedAccounts": 2,
+    "attributedChecksPerAccount": 7,
+    "guestStatus": 401,
+    "guestReceivedNoReview": true,
+    "externalIdPrivateLookupsRejected": 2,
+    "postcheckReleaseMatch": true,
+    "nativeReceiptOrGradeInReview": false,
+    "unmodifiedStartTargetCount": 2,
+    "observedAt": "2026-12-10T21:57:07.928645+00:00"
+  },
+  "integrity": {
+    "fabricatedBuildTiming": false,
+    "sharedRoomMutation": false,
+    "humanListeners": 0,
+    "humanValidation": "pending",
+    "note": "The Range review authenticates deployed-app evidence. It is not a native timed build run and does not satisfy the separate two-listener human rehearsal gate."
+  }
+}

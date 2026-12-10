@@ -31,6 +31,6 @@
     {"id":"responsive-accessibility","status":"passed","approval":"preauthorized","evidence":["evidence/production/quality.json","evidence/production/quality-mobile.png"]},
     {"id":"visual-atlas-parity","status":"passed","approval":"preauthorized","evidence":["evidence/atlas/parity-report.json","evidence/atlas/browser-checks.json"]},
     {"id":"observability-readiness","status":"passed","approval":"preauthorized","evidence":["evidence/production/observability.json"]},
-    {"id":"release-candidate","status":"pending","approval":"preauthorized","evidence":[]}
+    {"id":"release-candidate","status":"passed","approval":"preauthorized","evidence":["evidence/production/shooting-range-review.json","fullsend-release:969de29d2e07178dbe70b33c","hosted-readback:c438e4dfe444e063174b6665ec5523d423f45cc4bce122c4f7f7314891ab1428"]}
   ]
 }
