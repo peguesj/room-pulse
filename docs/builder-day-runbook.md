@@ -26,15 +26,15 @@ The **Guest QR** and **Host QR** must be visually labeled and distinct. Never pu
 
 Read:
 
-> We’ve all watched a speaker ask “does that make sense?” and heard silence. Today the room gets a voice without interrupting the speaker.
+> Before I explain anything, scan the code and tell the room where your attention is.
 
 Ask listeners to tap the closest signal. Expected shape: mostly `Curious`, with a little `Spark` and `Stuck`.
 
 ### 2 · Tension / overload
 
-Read slowly, without explaining it:
+Read:
 
-> The system synchronizes a normalized event stream through a policy-constrained publication boundary while preserving presenter authority.
+> Now imagine the explanation gets dense. Tap the signal you would send me before you disengage.
 
 Pause. Invite another pulse. Expected movement: `Stuck` rises. Say: “That is exactly the moment most rooms hide from the speaker.”
 
@@ -42,7 +42,7 @@ Pause. Invite another pulse. Expected movement: `Stuck` rises. Say: “That is e
 
 Read:
 
-> Plain English: tap once on your phone, and the shared screen moves for everyone.
+> Here is the reveal: every tap is stored in Supabase Postgres and pushed to this screen with Realtime.
 
 Invite another pulse. Expected movement: `Spark` rises. Point to the change and say: “That movement is Supabase Realtime, not a prerecorded animation.”
 
@@ -50,7 +50,7 @@ Invite another pulse. Expected movement: `Spark` rises. Point to the change and 
 
 Read:
 
-> Should we go deeper, move on, or pause?
+> The room has spoken. Should we go deeper, move on, or pause?
 
 Use the visible distribution to make one real choice. Then demonstrate hide/reveal and pause/reopen.
 
