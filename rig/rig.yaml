@@ -1,0 +1,45 @@
+version: "0.2"
+name: builder-day-full-send
+pods:
+  - id: discovery
+    label: Discovery and ranking
+    members:
+      - id: idea-inventory
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: ranking-framework
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+    edges: []
+  - id: delivery
+    label: Selection and delivery
+    members:
+      - id: integration-lead
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: gate-watch-coordination
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+    edges:
+      - from: integration-lead
+        to: gate-watch-coordination
+        kind: delegates_to
+edges:
+  - from: discovery.idea-inventory
+    to: delivery.integration-lead
+    kind: delegates_to
+  - from: discovery.ranking-framework
+    to: delivery.integration-lead
+    kind: delegates_to

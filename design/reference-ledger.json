@@ -1,0 +1,56 @@
+{
+  "schema": "ui-studio.reference-ledger/1",
+  "product": "Room Pulse",
+  "accessedOn": "2026-12-10",
+  "sources": [
+    {
+      "title": "View poll results",
+      "publisher": "Slido Community / Slido Team",
+      "url": "https://community.slido.com/live-polling-results-217/view-poll-results-432",
+      "sourceRole": "Primary interaction reference",
+      "evidence": "Search result fetched; documentation states that submitted responses update host, participant, and Present mode in real time.",
+      "decision": "Use separate audience and display compositions connected to the same state.",
+      "rights": "Observation only; no assets or copy licensed for reuse."
+    },
+    {
+      "title": "Display audience questions and voting results for participants in Present mode",
+      "publisher": "Slido Community / Slido Team",
+      "url": "https://community.slido.com/presenter-tools-interfaces-215/display-audience-questions-and-voting-results-for-participants-in-present-mode-437",
+      "sourceRole": "Primary presenter-display reference",
+      "evidence": "Search result fetched; documentation describes fullscreen present mode, direct controls, and active participation indication.",
+      "decision": "Keep the shared display venue-readable and expose only a compact live status/count.",
+      "rights": "Observation only; no assets or copy licensed for reuse."
+    },
+    {
+      "title": "How to participate in a Menti",
+      "publisher": "Mentimeter Help Center",
+      "url": "https://help.mentimeter.com/en/articles/410537-how-to-participate-in-a-menti",
+      "sourceRole": "Primary join-flow reference",
+      "evidence": "Search result fetched; documentation lists participation link, QR code, and join code as audience entry routes.",
+      "decision": "Make join routes redundant and persistent but subordinate to the current question/result.",
+      "rights": "Observation only; no assets or copy licensed for reuse."
+    },
+    {
+      "title": "This is the Presentation view",
+      "publisher": "Mentimeter Help Center",
+      "url": "https://help.mentimeter.com/en/articles/375448-this-is-the-presentation-view",
+      "sourceRole": "Primary presentation hierarchy reference",
+      "evidence": "Search result fetched; documentation describes question, response/participant count, participation instructions, and presenter controls in the presentation surface.",
+      "decision": "Keep response count and join instructions available without turning them into the visual focal point.",
+      "rights": "Observation only; no assets or copy licensed for reuse."
+    },
+    {
+      "title": "prefers-reduced-motion CSS media feature",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "sourceRole": "Platform accessibility reference",
+      "evidence": "Canonical documentation fetched; it describes replacing or reducing non-essential motion and identifies large scale/pan effects as possible vestibular triggers.",
+      "decision": "Replace the arrival ripple with brief color/opacity feedback and immediate numeric updates when reduced motion is requested.",
+      "rights": "Standards guidance; no example code or media reused."
+    }
+  ],
+  "visualInspection": {
+    "status": "not-performed",
+    "reason": "No existing Room Pulse interface was available, and this bounded task did not open third-party visual assets for inspection. Findings are based on fetched primary documentation text."
+  }
+}

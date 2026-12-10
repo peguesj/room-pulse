@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-10T20:43:53.773Z",
+  "checks": [
+    {
+      "name": "participant desktop interaction",
+      "status": "pass"
+    },
+    {
+      "name": "participant mobile and keyboard focus",
+      "status": "pass"
+    },
+    {
+      "name": "display view",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}
