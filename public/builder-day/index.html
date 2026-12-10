@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Pulse · Builder Day Runbook</title>
+  <style>
+    :root{color-scheme:dark;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#120f18;color:#f7f2e8}*{box-sizing:border-box}body{margin:0}a{color:#48dfff}header,main,footer{padding:clamp(24px,5vw,72px)}header{border-bottom:1px solid #39333f}header p,.muted{color:#aaa3ae}h1{font-size:clamp(48px,8vw,104px);line-height:.88;letter-spacing:-.07em;max-width:8ch;margin:.2em 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{border:1px solid #39333f;padding:22px;background:#18131e}.guest{border-top:5px solid #c8ff4d}.host{border-top:5px solid #ff6f73}.beat{border-left:5px solid #48dfff}.eyebrow{font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:#aaa3ae}blockquote{font-size:clamp(20px,3vw,34px);line-height:1.15;margin:20px 0}code{overflow-wrap:anywhere}section{margin:60px 0}li{margin:.65em 0;line-height:1.5}.warning{padding:18px;border:1px solid #ff6f73;color:#ffd7da}footer{border-top:1px solid #39333f}a:focus-visible{outline:3px solid #6effa2;outline-offset:4px}@media(max-width:600px){header,main,footer{padding:24px}section{margin:42px 0}}
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">ROOM PULSE / REHEARSAL + COMPETITION</p>
+    <h1>Builder Day runbook</h1>
+    <p>Three surfaces. Two QR codes. One room moving in real time.</p>
+  </header>
+  <main>
+    <section aria-labelledby="routes"><h2 id="routes">Setup routes</h2><div class="grid">
+      <article class="card guest"><p class="eyebrow">GUEST QR</p><h3>Join and send a signal</h3><p>Public. No account or secret.</p><a href="/?room=builder-day">Open guest route</a></article>
+      <article class="card host"><p class="eyebrow">HOST QR</p><h3>Open protected controls</h3><p>Scan first; enter the private host code separately.</p><a href="/?room=builder-day&amp;view=host">Open host route</a></article>
+      <article class="card"><p class="eyebrow">SHARED DISPLAY</p><h3>Project the room signal</h3><p>Public read-only presentation surface.</p><a href="/?room=builder-day&amp;view=display">Open display</a></article>
+    </div><p class="warning"><strong>Never encode the host code.</strong> It does not belong in either QR, any URL, slide, screenshot, notebook, repository, or evidence file.</p></section>
+
+    <section aria-labelledby="story"><h2 id="story">The 90-second story</h2><div class="grid">
+      <article class="card beat"><p class="eyebrow">1 · CURIOSITY</p><blockquote>“We’ve all watched a speaker ask ‘does that make sense?’ and heard silence. Today the room gets a voice without interrupting the speaker.”</blockquote><p>Expected: Curious leads while people join.</p></article>
+      <article class="card beat"><p class="eyebrow">2 · TENSION</p><blockquote>“The system synchronizes a normalized event stream through a policy-constrained publication boundary while preserving presenter authority.”</blockquote><p>Expected: Stuck rises. Let the room expose the problem.</p></article>
+      <article class="card beat"><p class="eyebrow">3 · SPARK</p><blockquote>“Plain English: tap once on your phone, and the shared screen moves for everyone.”</blockquote><p>Expected: Spark rises. Name Supabase Realtime.</p></article>
+      <article class="card beat"><p class="eyebrow">4 · DECISION</p><blockquote>“Should we go deeper, move on, or pause?”</blockquote><p>Use the signal to make one visible choice.</p></article>
+    </div></section>
+
+    <section aria-labelledby="proof"><h2 id="proof">What the demo proves</h2><ul>
+      <li>A listener action inserts a constrained row into Supabase Postgres.</li>
+      <li>Supabase Realtime moves that change to a separate Display client.</li>
+      <li>RLS denies direct host-state mutation; protected RPCs guard presenter actions.</li>
+      <li>Seed beats are deterministic rehearsal data—not human feedback.</li>
+      <li>Real-human acceptance requires at least two actual listeners.</li>
+    </ul><p><a href="/atlas/">Open Visual Atlas</a> · <a href="/artifacts/idfw/artifact-manifest.json">Open IDFW evidence</a></p></section>
+
+    <section aria-labelledby="recovery"><h2 id="recovery">Recovery</h2><ul>
+      <li>If the badge is not <code>SUPABASE REALTIME</code>, allow automatic reconnection, then reload once.</li>
+      <li>If Guest opens Host or Display, return to the clearly labeled Guest QR.</li>
+      <li>If Host requests a code, that is correct—retrieve it privately.</li>
+      <li>Use Clear, then load a scripted beat when old responses distract.</li>
+      <li>Pause responses before explaining a noisy signal; reopen when ready.</li>
+    </ul></section>
+  </main>
+  <footer><a href="/">Return to Room Pulse</a> · <a href="https://github.com/peguesj/room-pulse">Public repository</a></footer>
+</body>
+</html>

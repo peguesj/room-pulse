@@ -37,3 +37,4 @@ The default route is the participant view. Open `?view=display` for the shared s
 - Process/endpoint/telemetry observability: `evidence/production/observability.json`
 - Visual Atlas: https://pulse.lgtm.build/atlas/
 - IDFW manifest: https://pulse.lgtm.build/artifacts/idfw/artifact-manifest.json
+- Builder Day runbook: `docs/builder-day-runbook.md`
