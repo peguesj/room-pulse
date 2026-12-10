@@ -66,6 +66,12 @@ function createEmitter(initialEvents, initialRoom) {
       events = [...events, event].slice(-MAX_EVENTS)
       emit()
     },
+    remove(id) {
+      const next = events.filter((event) => event.id !== String(id))
+      if (next.length === events.length) return
+      events = next
+      emit()
+    },
     subscribe(listener) { listeners.add(listener); listener(getSnapshot()); return () => listeners.delete(listener) },
   }
 }
@@ -159,6 +165,7 @@ async function supabaseStore({ roomCode, url, key, createClient }) {
   let connectionStatus = 'connecting'
   const channel = client.channel(`room-pulse:${roomCode}`)
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'pulses', filter: `room_code=eq.${roomCode}` }, ({ new: row }) => emitter.append({ ...row, createdAt: row.created_at }))
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'pulses', filter: `room_code=eq.${roomCode}` }, ({ old: row }) => emitter.remove(row.id))
     .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms', filter: `room_code=eq.${roomCode}` }, ({ new: row }) => {
       if (row?.room_code === roomCode) { roomExists = true; emitter.replaceRoom(row) }
     })

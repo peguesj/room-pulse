@@ -26,6 +26,10 @@ create table if not exists public.pulses (
 );
 
 create index if not exists pulses_room_created_idx on public.pulses (room_code, created_at desc);
+
+-- Realtime filters DELETE events using the old row. Keep the full row available so
+-- room-scoped subscribers receive host clear/reset actions immediately.
+alter table public.pulses replica identity full;
 alter table public.rooms enable row level security;
 alter table public.room_host_keys enable row level security;
 alter table public.pulses enable row level security;
