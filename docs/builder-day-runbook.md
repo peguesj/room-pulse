@@ -12,6 +12,8 @@ Use this for the rehearsal and the competition. The live room is `builder-day` a
 
 The **Guest QR** and **Host QR** must be visually labeled and distinct. Never put the host code in a QR code, URL, slide, screenshot, repository, notebook, evidence file, or chat message. A fragment-based host handoff is supported by the application but is not the public Builder Day setup path.
 
+Assign every active person a card from the [participant guide](https://pulse.lgtm.build/builder-day/participants/) before the demo begins. The roles are Speaker/Host, Curiosity Guest, Tension Guest, Spark Guest, Decision Guest, and Display Observer.
+
 ## Before people enter
 
 1. Open Display on the projector and confirm the badge says `SUPABASE REALTIME`.

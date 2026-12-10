@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Pulse · Participant Roles</title>
+  <style>
+    :root{color-scheme:dark;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#120f18;color:#f7f2e8}*{box-sizing:border-box}body{margin:0}a{color:#48dfff}header,main,footer{padding:clamp(24px,5vw,72px)}header{border-bottom:1px solid #39333f}h1{font-size:clamp(48px,8vw,96px);line-height:.9;letter-spacing:-.065em;max-width:10ch;margin:.25em 0}.lede,.muted{color:#aaa3ae}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.card{border:1px solid #39333f;border-top:5px solid var(--accent,#48dfff);padding:24px;background:#18131e}.card h2{font-size:28px;margin:.4em 0}.eyebrow{font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent,#48dfff)}ol{padding-left:20px}li{margin:.75em 0;line-height:1.45}.action{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;margin-top:8px;background:#f7f2e8;color:#120f18;text-decoration:none;font-weight:700}.warning{margin-top:28px;padding:18px;border:1px solid #ff6f73}.spark{--accent:#c8ff4d}.stuck{--accent:#ff6f73}.curious{--accent:#48dfff}.host{--accent:#f7f2e8}.observer{--accent:#c2a7ff}a:focus-visible{outline:3px solid #6effa2;outline-offset:4px}footer{border-top:1px solid #39333f}@media(max-width:600px){header,main,footer{padding:24px}}
+  </style>
+</head>
+<body>
+  <header><p class="eyebrow">ROOM PULSE / ACTIVE DEMO</p><h1>Know your role</h1><p class="lede">Choose the card the facilitator assigned you. Your tap should happen after the matching line—not before.</p></header>
+  <main>
+    <div class="grid">
+      <article class="card host" id="speaker"><p class="eyebrow">ROLE 01 · SPEAKER / HOST</p><h2>Move the story</h2><ol><li>Open Host QR and authenticate privately.</li><li>Read each on-screen line exactly.</li><li>Pause for real responses before loading the next seed beat.</li><li>Use the final signal to make one visible decision.</li></ol><a class="action" href="/?room=builder-day&amp;view=host">Open host login</a></article>
+
+      <article class="card curious" id="curiosity"><p class="eyebrow">ROLE 02 · CURIOSITY GUEST</p><h2>Be first into the room</h2><ol><li>Scan Guest QR when invited.</li><li>After “tell the room where your attention is,” tap <strong>Curious</strong>.</li><li>Confirm the shared Display changes.</li><li>Do not tap again until the final decision.</li></ol><a class="action" href="/?room=builder-day&amp;role=curiosity">Open guest view</a></article>
+
+      <article class="card stuck" id="tension"><p class="eyebrow">ROLE 03 · TENSION GUEST</p><h2>Show the lost moment</h2><ol><li>Wait for “the explanation gets dense.”</li><li>Tap <strong>Stuck</strong>.</li><li>Watch Stuck rise on the shared Display.</li><li>If the host pauses responses, wait until reopened.</li></ol><a class="action" href="/?room=builder-day&amp;role=tension">Open guest view</a></article>
+
+      <article class="card spark" id="spark"><p class="eyebrow">ROLE 04 · SPARK GUEST</p><h2>Make the reveal land</h2><ol><li>Wait for “stored in Supabase Postgres and pushed … with Realtime.”</li><li>Tap <strong>Spark</strong>.</li><li>Check that Spark rises without a reload.</li><li>Say “I saw it move” when the observer asks.</li></ol><a class="action" href="/?room=builder-day&amp;role=spark">Open guest view</a></article>
+
+      <article class="card curious" id="decision"><p class="eyebrow">ROLE 05 · DECISION GUEST</p><h2>Give the signal a purpose</h2><ol><li>Wait for “deeper, move on, or pause?”</li><li>Choose the signal you honestly feel; use <strong>Curious</strong> only if you want deeper.</li><li>Watch the speaker act on the distribution.</li><li>Be ready to explain what your tap meant.</li></ol><a class="action" href="/?room=builder-day&amp;role=decision">Open guest view</a></article>
+
+      <article class="card observer" id="observer"><p class="eyebrow">ROLE 06 · DISPLAY OBSERVER</p><h2>Verify, don’t steer</h2><ol><li>Keep the shared Display visible.</li><li>Confirm Guest and Host QR routes are distinct.</li><li>Count real participants, not seeded pulses.</li><li>Record whether each live tap appears without refresh and whether the speaker makes a decision.</li></ol><a class="action" href="/?room=builder-day&amp;view=display">Open shared display</a></article>
+    </div>
+    <p class="warning"><strong>Keep it honest.</strong> Seeded pulses are labeled rehearsal data. Participants should tap only at their cue, and the observer must report real-person validation separately from automation.</p>
+  </main>
+  <footer><a href="/builder-day/">Builder Day runbook</a> · <a href="/">Room Pulse</a></footer>
+</body>
+</html>
