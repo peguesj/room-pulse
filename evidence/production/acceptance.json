@@ -1,0 +1,26 @@
+{
+  "schema": "room-pulse.production-acceptance/1",
+  "observedAt": "2026-12-10T21:14:28.885Z",
+  "origin": "https://pulse.lgtm.build/",
+  "status": "passed",
+  "backend": "supabase-staging.vantage.3vs.io",
+  "roles": [
+    "presenter",
+    "attendee",
+    "shared display"
+  ],
+  "gates": [
+    "host authorization",
+    "competition question",
+    "live Realtime update",
+    "hide/reveal",
+    "pause/reopen",
+    "clear/reset"
+  ],
+  "artifacts": {
+    "atlas/": 200,
+    "field-operations/room-pulse-field-operations.ipynb": 200,
+    "artifacts/idfw/artifact-manifest.json": 200
+  },
+  "secretsRecorded": false
+}

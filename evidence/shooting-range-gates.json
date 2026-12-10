@@ -22,14 +22,14 @@
     "runtimeSeatsLaunched": false
   },
   "gates": [
-    {"id":"source-integrity","status":"pending","approval":"preauthorized","evidence":[]},
-    {"id":"product-completeness","status":"pending","approval":"preauthorized","evidence":[]},
-    {"id":"supabase-schema-security","status":"pending","approval":"preauthorized","evidence":[]},
-    {"id":"remote-runtime-ownership","status":"pending","approval":"preauthorized","evidence":[]},
-    {"id":"deployment","status":"pending","approval":"preauthorized","evidence":[]},
-    {"id":"realtime-cross-client","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"source-integrity","status":"passed","approval":"preauthorized","evidence":["git:ad7c28b449afab969333e3c2600194a546a01a15"]},
+    {"id":"product-completeness","status":"passed","approval":"preauthorized","evidence":["evidence/production/acceptance.json"]},
+    {"id":"supabase-schema-security","status":"passed","approval":"preauthorized","evidence":["supabase/schema.sql","supabase/migrations/202612102118_realtime_delete_rows.sql"]},
+    {"id":"remote-runtime-ownership","status":"passed","approval":"preauthorized","evidence":["evidence/remote-fieldops-discovery.md","evidence/production/deployment-receipt.md"]},
+    {"id":"deployment","status":"passed","approval":"preauthorized","evidence":["https://pulse.lgtm.build/","evidence/production/deployment-receipt.md"]},
+    {"id":"realtime-cross-client","status":"passed","approval":"preauthorized","evidence":["evidence/production/acceptance.json"]},
     {"id":"responsive-accessibility","status":"pending","approval":"preauthorized","evidence":[]},
-    {"id":"visual-atlas-parity","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"visual-atlas-parity","status":"passed","approval":"preauthorized","evidence":["evidence/atlas/parity-report.json","evidence/atlas/browser-checks.json"]},
     {"id":"observability-readiness","status":"pending","approval":"preauthorized","evidence":[]},
     {"id":"release-candidate","status":"pending","approval":"preauthorized","evidence":[]}
   ]
