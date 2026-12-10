@@ -1,6 +1,10 @@
 import { chromium } from 'playwright'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { SPEAKER_BEATS } from '../src/lib/pulse-store.js'
 
 const origin = process.env.ROOM_PULSE_ORIGIN || 'https://pulse.lgtm.build/'
@@ -43,6 +47,24 @@ for (const page of [host, participant, display]) await page.getByText('SUPABASE 
 await participant.getByRole('heading', { name: 'Should we go deeper, move on, or pause?' }).waitFor()
 if (!(await display.locator('.display-join canvas[data-qr="guest"]').isVisible())) throw new Error('production display Guest QR missing')
 if (!(await display.locator('.display-join canvas[data-qr="host"]').isVisible())) throw new Error('production display Host QR missing')
+const qrTemp = mkdtempSync(join(tmpdir(), 'room-pulse-production-qr-'))
+const decoder = fileURLToPath(new URL('./qr-decode.swift', import.meta.url))
+const decodeCanvas = async (selector, name) => {
+  const dataUrl = await display.locator(selector).evaluate((canvas) => canvas.toDataURL())
+  const path = join(qrTemp, `${name}.png`)
+  writeFileSync(path, Buffer.from(dataUrl.split(',')[1], 'base64'))
+  return new URL(execFileSync('swift', [decoder, path], { encoding: 'utf8' }).trim())
+}
+const [decodedGuest, decodedHost] = await Promise.all([
+  decodeCanvas('.display-join canvas[data-qr="guest"]', 'guest'),
+  decodeCanvas('.display-join canvas[data-qr="host"]', 'host'),
+])
+rmSync(qrTemp, { recursive: true, force: true })
+if (decodedGuest.searchParams.get('room') !== 'builder-day' || decodedGuest.searchParams.has('view')) throw new Error('production Guest QR route is invalid')
+if (decodedHost.searchParams.get('room') !== 'builder-day' || decodedHost.searchParams.get('view') !== 'host') throw new Error('production Host QR route is invalid')
+for (const decoded of [decodedGuest, decodedHost]) {
+  if (decoded.hash || [...decoded.searchParams].some(([key]) => /auth|code|token|key|secret|password/i.test(key))) throw new Error('production QR contains credential material')
+}
 
 const before = Number(await display.locator('[data-total]').textContent())
 await participant.getByRole('button', { name: /Spark/ }).click()
