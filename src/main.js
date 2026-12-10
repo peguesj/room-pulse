@@ -50,7 +50,7 @@ app.innerHTML = `
     </nav>
     <div class="room-meta">
       <span>ROOM ${store.roomCode}</span>
-      <span class="mode-badge" data-mode>${store.mode === 'supabase' ? 'CONNECTING' : 'DEMO SIGNAL'}</span>
+      <span class="mode-badge" data-mode>${store.mode === 'supabase' ? 'SUPABASE CONNECTING' : 'DEMO SIGNAL'}</span>
     </div>
   </header>
 
@@ -126,6 +126,7 @@ app.innerHTML = `
           <li><b>Invite the room.</b> Put Display on screen and ask attendees to scan.</li>
           <li><b>Show the signal.</b> Watch Spark, Curious, and Stuck update live.</li>
           <li><b>Prove control.</b> Hold/reveal results, pause/reopen, then clear or reset.</li>
+          <li><b>Name the stack.</b> Supabase Postgres stores the room; Realtime moves every connected screen.</li>
         </ol>
         <button type="button" class="host-primary" data-load-competition>Load “Should we go deeper, move on, or pause?”</button>
       </details>
@@ -261,7 +262,7 @@ function render(snapshot) {
   document.querySelector('[data-question]')?.replaceChildren(room.question)
   const questionInput = document.querySelector('input[name="question"]')
   if (questionInput && document.activeElement !== questionInput) questionInput.value = room.question
-  const statusText = store.mode === 'demo' ? 'DEMO SIGNAL' : String(store.connectionStatus || 'connecting').toUpperCase()
+  const statusText = store.mode === 'demo' ? 'DEMO SIGNAL' : `SUPABASE ${store.connectionStatus === 'live' ? 'REALTIME' : String(store.connectionStatus || 'connecting').toUpperCase()}`
   document.querySelector('[data-mode]').textContent = statusText
   const statusMark = document.querySelector('[data-status-mark]')
   statusMark.className = `status-mark ${store.mode === 'demo' ? 'is-demo' : (store.connectionStatus === 'live' ? 'is-live' : 'is-connecting')}`

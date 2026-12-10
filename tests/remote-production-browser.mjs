@@ -25,15 +25,15 @@ for (const page of [host, participant, display]) {
 await host.goto(`${origin}?room=builder-day&view=host`, { waitUntil: 'networkidle' })
 await host.getByLabel('Host code').fill(hostCode)
 await host.getByRole('button', { name: /Unlock host controls/ }).click()
-await host.getByText('Host controls unlocked.').waitFor()
+await host.locator('[data-host-controls]').waitFor({ state: 'visible' })
 await host.getByRole('button', { name: /Load “Should we go deeper/ }).click()
-await host.getByText('Question updated.').waitFor()
+await host.getByText('Room updated.').waitFor()
 
 await Promise.all([
   participant.goto(`${origin}?room=builder-day`, { waitUntil: 'networkidle' }),
   display.goto(`${origin}?room=builder-day&view=display`, { waitUntil: 'networkidle' }),
 ])
-for (const page of [host, participant, display]) await page.getByText('LIVE', { exact: true }).waitFor()
+for (const page of [host, participant, display]) await page.getByText('SUPABASE REALTIME', { exact: true }).waitFor()
 await participant.getByRole('heading', { name: 'Should we go deeper, move on, or pause?' }).waitFor()
 if (!(await display.locator('.display-join canvas').isVisible())) throw new Error('production display QR missing')
 
