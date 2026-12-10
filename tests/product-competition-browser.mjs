@@ -14,6 +14,10 @@ for (const page of [host, participant, display]) {
 }
 
 await host.goto(`${origin}?room=${room}&view=host`, { waitUntil: 'networkidle' })
+if (await host.locator('[data-host-controls]').isVisible()) throw new Error('host controls unlocked before separate authentication')
+await host.locator('input[name="hostCode"]').fill('rehearsal1')
+await host.getByRole('button', { name: 'Unlock host controls' }).click()
+await host.locator('[data-host-controls]').waitFor({ state: 'visible' })
 await host.getByRole('button', { name: /Load “Should we go deeper/ }).click()
 await host.locator('input[name="question"]').waitFor()
 if (await host.locator('input[name="question"]').inputValue() !== 'Should we go deeper, move on, or pause?') throw new Error('competition cue did not load')
@@ -23,7 +27,8 @@ await Promise.all([
   display.goto(`${origin}?room=${room}&view=display`, { waitUntil: 'networkidle' }),
 ])
 await participant.getByRole('heading', { name: 'Should we go deeper, move on, or pause?' }).waitFor()
-if (!(await display.locator('.display-join canvas').isVisible())) throw new Error('display join QR missing')
+if (!(await display.locator('.display-join canvas[data-qr="guest"]').isVisible())) throw new Error('display Guest QR missing')
+if (!(await display.locator('.display-join canvas[data-qr="host"]').isVisible())) throw new Error('display Host QR missing')
 
 const before = Number(await display.locator('[data-total]').textContent())
 await participant.getByRole('button', { name: /Spark/ }).click()

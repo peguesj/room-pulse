@@ -10,7 +10,10 @@ page.on('console', (message) => message.type() === 'error' && errors.push(messag
 
 await page.goto(`http://127.0.0.1:4173/?room=${room}&view=host`, { waitUntil: 'networkidle' })
 if (!(await page.getByRole('heading', { name: 'Host console' }).isVisible())) throw new Error('host view missing')
-if (!(await page.locator('[data-host-controls]').isVisible())) throw new Error('demo host controls did not unlock')
+if (await page.locator('[data-host-controls]').isVisible()) throw new Error('demo host controls unlocked before separate authentication')
+await page.locator('input[name="hostCode"]').fill('rehearsal1')
+await page.getByRole('button', { name: 'Unlock host controls' }).click()
+await page.locator('[data-host-controls]').waitFor({ state: 'visible' })
 
 await page.locator('input[name="question"]').fill('What should we explore next?')
 await page.getByRole('button', { name: 'Update question' }).click()
@@ -26,10 +29,12 @@ if (!(await page.locator('[data-results-curtain]').isVisible())) throw new Error
 if ((await page.locator('[data-pulse-fieldset]').getAttribute('disabled')) === null) throw new Error('paused room still accepts pulses')
 
 await page.goto(`http://127.0.0.1:4173/?room=${room}&view=display`, { waitUntil: 'networkidle' })
-if (!(await page.locator('.display-join canvas').isVisible())) throw new Error('display QR missing')
+  if (!(await page.locator('.display-join canvas[data-qr="guest"]').isVisible())) throw new Error('display Guest QR missing')
+  if (!(await page.locator('.display-join canvas[data-qr="host"]').isVisible())) throw new Error('display Host QR missing')
 if (!(await page.locator('[data-results-curtain]').isVisible())) throw new Error('display leaked hidden results')
 
 await page.goto(`http://127.0.0.1:4173/?room=${room}&view=host`, { waitUntil: 'networkidle' })
+await page.locator('[data-host-controls]').waitFor({ state: 'visible' })
 await page.getByRole('button', { name: 'Clear all pulses' }).click()
 await page.getByText('Room updated.').waitFor()
 if (await page.locator('[data-total]').textContent() !== '0') throw new Error('clear did not empty room')

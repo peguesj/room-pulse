@@ -1,13 +1,12 @@
 import QRCode from 'qrcode'
 import './style.css'
-import { createPulseStore, DEFAULT_QUESTION } from './lib/pulse-store.js'
+import { createPulseStore, DEFAULT_QUESTION, SPEAKER_BEATS } from './lib/pulse-store.js'
 
 const MOODS = {
   spark: { label: 'Spark', glyph: '✦', hint: 'I’m lit up' },
   curious: { label: 'Curious', glyph: '?', hint: 'Tell me more' },
   stuck: { label: 'Stuck', glyph: '↯', hint: 'I lost the thread' },
 }
-const COMPETITION_QUESTION = 'Should we go deeper, move on, or pause?'
 
 const app = document.querySelector('#app')
 const params = new URLSearchParams(location.search)
@@ -35,7 +34,7 @@ if (fragmentHostCode) {
   history.replaceState(null, '', hostUrl.href)
 }
 let activeHostCode = sessionStorage.getItem(hostKey) || ''
-let hostAuthorized = store.mode === 'demo'
+let hostAuthorized = false
 
 app.innerHTML = `
   <div class="signal-field" aria-hidden="true"></div>
@@ -70,8 +69,11 @@ app.innerHTML = `
     </div>
     <div class="ticker" aria-live="polite" data-ticker>No signals yet · be first</div>
     <aside class="display-join" ${displayMode ? '' : 'hidden'}>
-      <div><span>JOIN ROOM ${store.roomCode}</span><strong>Scan to move the signal</strong></div>
-      <canvas data-qr width="168" height="168" aria-label="QR code for the Room Pulse participant link"></canvas>
+      <div><span>ROOM ${store.roomCode} · TWO ROUTES</span><strong>Guests join. Hosts set the room.</strong></div>
+      <div class="qr-pair" aria-label="Room setup QR codes">
+        <div class="qr-card is-guest"><div><b>Guest QR</b><small>Join and send a signal</small><a href="${participantUrl.href}">Open guest link</a></div><canvas data-qr="guest" width="168" height="168" aria-label="Guest QR code for the public Room Pulse participant route"></canvas></div>
+        <div class="qr-card is-host"><div><b>Host QR</b><small>Open controls · code required</small><a href="${hostUrl.href}">Open host login</a></div><canvas data-qr="host" width="168" height="168" aria-label="Host QR code for the protected Room Pulse host route; private code not included"></canvas></div>
+      </div>
     </aside>
   </section>
 
@@ -104,7 +106,7 @@ app.innerHTML = `
         <p>Open the participant view on any phone. No account required.</p>
         <button class="text-button" type="button" data-copy>Copy invite link</button>
       </div>
-      <canvas data-qr width="168" height="168" aria-label="QR code for the Room Pulse participant link"></canvas>
+      <canvas data-qr="guest" width="168" height="168" aria-label="Guest QR code for the public Room Pulse participant route"></canvas>
     </aside>
   </section>
 
@@ -116,19 +118,24 @@ app.innerHTML = `
     <form class="host-auth" data-host-auth ${hostAuthorized ? 'hidden' : ''}>
       <label><span>Private host code</span><input type="password" name="hostCode" minlength="8" maxlength="128" autocomplete="current-password" required /></label>
       <button class="host-primary" type="submit">${store.roomExists ? 'Unlock host controls' : 'Create this room'}</button>
-      <p role="status" data-host-auth-status>The code stays in this browser session and is sent only to the protected room action.</p>
+      <p role="status" data-host-auth-status>${store.mode === 'demo' ? 'Rehearsal mode: enter any 8+ character rehearsal code. It is not embedded in either QR.' : 'The code stays in this browser session and is sent only to the protected room action.'}</p>
     </form>
     <div class="host-controls" data-host-controls ${hostAuthorized ? '' : 'hidden'}>
       <details class="competition-guide" open>
-        <summary>Competition run · 90-second cue</summary>
-        <ol>
-          <li><b>Set the question.</b> Load the competition cue below.</li>
-          <li><b>Invite the room.</b> Put Display on screen and ask attendees to scan.</li>
-          <li><b>Show the signal.</b> Watch Spark, Curious, and Stuck update live.</li>
-          <li><b>Prove control.</b> Hold/reveal results, pause/reopen, then clear or reset.</li>
-          <li><b>Name the stack.</b> Supabase Postgres stores the room; Realtime moves every connected screen.</li>
-        </ol>
-        <button type="button" class="host-primary" data-load-competition>Load “Should we go deeper, move on, or pause?”</button>
+        <summary>Speaker-led demo · four beats</summary>
+        <p class="speaker-intro">Read each line exactly, name the expected room response, then load the beat to stage its deterministic distribution.</p>
+        <div class="speaker-beats">
+          ${SPEAKER_BEATS.map((beat) => `
+            <article class="speaker-beat" data-beat-card="${beat.id}">
+              <p class="eyebrow">${beat.label}</p>
+              <h3>${beat.question}</h3>
+              <blockquote>“${beat.line}”</blockquote>
+              <p><b>Expected room:</b> ${beat.expected}</p>
+              <p class="beat-distribution">${beat.distribution.spark} Spark · ${beat.distribution.curious} Curious · ${beat.distribution.stuck} Stuck</p>
+              <button type="button" class="host-primary" data-speaker-beat="${beat.id}">${beat.id === 'decision-curiosity' ? 'Load “Should we go deeper, move on, or pause?”' : `Load beat ${beat.label.split(' · ')[0]}`}</button>
+            </article>`).join('')}
+        </div>
+        <p class="speaker-stack"><b>Close with the stack:</b> Supabase Postgres stores the room; Realtime moves every connected screen.</p>
       </details>
       <form class="question-control" data-question-form>
         <label><span>Live question</span><input name="question" maxlength="140" required /></label>
@@ -144,15 +151,23 @@ app.innerHTML = `
         <a href="${displayUrl.href}" target="_blank" rel="noopener">Open presentation display ↗</a>
         <button class="text-button" type="button" data-copy>Copy participant link</button>
       </div>
+      <aside class="host-qr-setup" aria-label="Rehearsal and Builder Day QR setup">
+        <div><p class="eyebrow">REHEARSAL / BUILDER DAY SETUP</p><h3>Keep guest access and host control separate.</h3><p>Guest QR is public participation. Host QR opens authentication; the private host code is entered separately and is never embedded.</p></div>
+        <div class="qr-pair">
+          <div class="qr-card is-guest"><div><b>Guest QR</b><small>Public participant route</small><a href="${participantUrl.href}">Open guest link</a></div><canvas data-qr="guest" width="168" height="168" aria-label="Guest QR code for the public Room Pulse participant route"></canvas></div>
+          <div class="qr-card is-host"><div><b>Host QR</b><small>Protected host route</small><a href="${hostUrl.href}">Open host login</a></div><canvas data-qr="host" width="168" height="168" aria-label="Host QR code for the protected Room Pulse host route; private code not included"></canvas></div>
+        </div>
+      </aside>
       <p class="form-status" role="status" data-host-status>Host controls ready.</p>
     </div>
   </section>
 
   <footer class="footer">
-    <span><b data-total>0</b> pulses in this room</span>
+    <span><b data-total>0</b> pulses in this room <em class="seed-note" data-seed-note hidden>· SEED DATA</em></span>
     <div class="footer-actions">
       <button type="button" data-demo ${displayMode && store.mode === 'demo' ? '' : 'hidden'}>Add demo pulse</button>
       <a href="./atlas/">Visual Atlas ↗</a>
+      <a href="./builder-day/">Builder Day runbook ↗</a>
       <a href="./field-operations/room-pulse-field-operations.ipynb" download>Field Ops notebook ↓</a>
       <a href="./artifacts/idfw/artifact-manifest.json">IDFW artifacts ↗</a>
       <a href="${displayMode ? participantUrl.href : displayUrl.href}">${displayMode ? 'Participant view' : 'Open display view'} ↗</a>
@@ -161,7 +176,8 @@ app.innerHTML = `
 `
 
 document.querySelectorAll('[data-qr]').forEach((canvas) => {
-  QRCode.toCanvas(canvas, participantUrl.href, { width: 168, margin: 1, color: { dark: '#120f18ff', light: '#f7f2e8ff' } }).catch(() => {})
+  const encodedUrl = canvas.dataset.qr === 'host' ? hostUrl.href : participantUrl.href
+  QRCode.toCanvas(canvas, encodedUrl, { width: 168, margin: 1, color: { dark: '#120f18ff', light: '#f7f2e8ff' } }).catch(() => {})
 })
 
 function setPulsePending(pending) {
@@ -216,9 +232,10 @@ document.querySelector('[data-question-form]')?.addEventListener('submit', async
   await runHostAction('Updating question…', () => store.updateQuestion(new FormData(event.currentTarget).get('question'), activeHostCode))
 })
 
-document.querySelector('[data-load-competition]')?.addEventListener('click', async () => {
-  await runHostAction('Loading competition cue…', () => store.updateQuestion(COMPETITION_QUESTION, activeHostCode))
-})
+document.querySelectorAll('[data-speaker-beat]').forEach((button) => button.addEventListener('click', async () => {
+  const beat = SPEAKER_BEATS.find(({ id }) => id === button.dataset.speakerBeat)
+  await runHostAction(`Loading ${beat.label.toLowerCase()}…`, () => store.loadSpeakerBeat(beat.id, activeHostCode))
+}))
 
 document.querySelectorAll('[data-host-action]').forEach((button) => button.addEventListener('click', async () => {
   const snapshot = store.getSnapshot()
@@ -252,6 +269,9 @@ function render(snapshot) {
     document.querySelector(`[data-meter="${key}"]`).style.setProperty('--share', `${Math.max((count / total) * 100, snapshot.total ? 8 : 33.333)}%`)
   }
   document.querySelector('[data-total]').textContent = snapshot.total
+  const seedNote = document.querySelector('[data-seed-note]')
+  seedNote.hidden = snapshot.seededTotal === 0
+  seedNote.textContent = snapshot.seededTotal ? `· ${snapshot.seededTotal} SEEDED ${snapshot.seededTotal === 1 ? 'PULSE' : 'PULSES'}` : ''
   document.querySelector('[data-meter-label]').setAttribute('aria-label', concealResults ? 'Room pulse results are held by the host' : `Room pulse distribution: ${snapshot.counts.spark} spark, ${snapshot.counts.curious} curious, ${snapshot.counts.stuck} stuck`)
   document.querySelector('[data-meter-label]').setAttribute('aria-hidden', concealResults ? 'true' : 'false')
   document.querySelector('[data-results-curtain]').hidden = !concealResults
@@ -270,7 +290,7 @@ function render(snapshot) {
   const formStatus = document.querySelector('[data-form-status]')
   if (formStatus && !room.acceptingPulses) formStatus.textContent = 'The host has paused responses.'
   if (formStatus && !store.roomExists) formStatus.textContent = `Room “${store.roomCode}” has not been created yet.`
-  document.querySelector('[data-host-summary]')?.replaceChildren(`${snapshot.total} pulses · results ${room.resultsVisible ? 'shown' : 'held'} · responses ${room.acceptingPulses ? 'open' : 'paused'}`)
+  document.querySelector('[data-host-summary]')?.replaceChildren(`${snapshot.total} pulses · ${snapshot.seededTotal} seeded · results ${room.resultsVisible ? 'shown' : 'held'} · responses ${room.acceptingPulses ? 'open' : 'paused'}`)
   const resultsButton = document.querySelector('[data-host-action="results"]')
   if (resultsButton) resultsButton.textContent = room.resultsVisible ? 'Hide results' : 'Reveal results'
   const acceptingButton = document.querySelector('[data-host-action="accepting"]')

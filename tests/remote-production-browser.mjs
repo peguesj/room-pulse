@@ -35,7 +35,8 @@ await Promise.all([
 ])
 for (const page of [host, participant, display]) await page.getByText('SUPABASE REALTIME', { exact: true }).waitFor()
 await participant.getByRole('heading', { name: 'Should we go deeper, move on, or pause?' }).waitFor()
-if (!(await display.locator('.display-join canvas').isVisible())) throw new Error('production display QR missing')
+if (!(await display.locator('.display-join canvas[data-qr="guest"]').isVisible())) throw new Error('production display Guest QR missing')
+if (!(await display.locator('.display-join canvas[data-qr="host"]').isVisible())) throw new Error('production display Host QR missing')
 
 const before = Number(await display.locator('[data-total]').textContent())
 await participant.getByRole('button', { name: /Spark/ }).click()

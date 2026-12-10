@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { PULSE_OPTIONS, aggregatePulses, createPulseStore } from "../src/lib/pulse-store.js";
+import { PULSE_OPTIONS, SPEAKER_BEATS, aggregatePulses, createPulseStore } from "../src/lib/pulse-store.js";
 
 function memoryStorage() {
   const values = new Map();
@@ -37,6 +37,7 @@ test("demo store seeds, publishes, persists, and validates pulses", async () => 
   assert.equal(store.mode, "demo");
   assert.equal(store.roomExists, true);
   assert.equal(store.getSnapshot().total, 4);
+  assert.equal(store.getSnapshot().seededTotal, 4);
   assert.equal(store.getSnapshot().room.question, "Where are you right now?");
   let observed = 0;
   const unsubscribe = store.subscribe((snapshot) => {
@@ -47,7 +48,11 @@ test("demo store seeds, publishes, persists, and validates pulses", async () => 
   assert.equal(pulse.id, "pulse-7");
   assert.equal(observed, 5);
   assert.equal(store.getSnapshot().counts.stuck, 2);
+  assert.equal(store.getSnapshot().seededTotal, 4);
+  assert.equal(store.getSnapshot().latest.source, "participant");
   await assert.rejects(() => store.submit({ mood: "invalid" }), /valid pulse/);
+  await assert.rejects(() => store.authorizeHost("short"), /8\+ character/);
+  assert.equal(await store.authorizeHost("rehearsal1"), true);
 
   const restored = await createPulseStore({ env: {}, storage, broadcastFactory: null, roomCode: "test-room" });
   assert.equal(restored.getSnapshot().total, 5);
@@ -65,6 +70,19 @@ test("demo store seeds, publishes, persists, and validates pulses", async () => 
   await store.resetDemo();
   assert.equal(store.getSnapshot().total, 4);
   assert.equal(store.getSnapshot().room.resultsVisible, true);
+
+  for (const beat of SPEAKER_BEATS) {
+    await store.loadSpeakerBeat(beat.id);
+    const staged = store.getSnapshot();
+    assert.equal(staged.room.question, beat.question);
+    assert.deepEqual(staged.counts, beat.distribution);
+    assert.equal(staged.total, Object.values(beat.distribution).reduce((sum, count) => sum + count, 0));
+    assert.equal(staged.seededTotal, staged.total);
+    assert.ok(staged.events.every(({ source }) => source === "seed"));
+    assert.equal(staged.room.resultsVisible, true);
+    assert.equal(staged.room.acceptingPulses, true);
+  }
+  await assert.rejects(() => store.loadSpeakerBeat("missing-beat"), /valid speaker beat/);
 
   unsubscribe();
   await store.destroy();

@@ -6,12 +6,49 @@ export const PULSE_OPTIONS = Object.freeze([
 
 export const DEFAULT_QUESTION = 'Where are you right now?'
 
+export const SPEAKER_BEATS = Object.freeze([
+  {
+    id: 'curiosity-introduction',
+    label: '1 · Curiosity / introduction',
+    question: 'What are you curious about right now?',
+    line: 'Before I explain anything, scan the code and tell the room where your attention is.',
+    expected: 'Curious leads while the audience joins.',
+    distribution: { spark: 2, curious: 6, stuck: 1 },
+  },
+  {
+    id: 'tension-confusion',
+    label: '2 · Tension / confusion',
+    question: 'Where did I lose you?',
+    line: 'Now imagine the explanation gets dense. Tap the signal you would send me before you disengage.',
+    expected: 'Stuck rises and gives the presenter a visible recovery cue.',
+    distribution: { spark: 1, curious: 2, stuck: 6 },
+  },
+  {
+    id: 'reveal-spark',
+    label: '3 · Reveal / spark',
+    question: 'What just clicked?',
+    line: 'Here is the reveal: every tap is stored in Supabase Postgres and pushed to this screen with Realtime.',
+    expected: 'Spark takes the lead at the technical reveal.',
+    distribution: { spark: 7, curious: 2, stuck: 1 },
+  },
+  {
+    id: 'decision-curiosity',
+    label: '4 · Decision / curiosity',
+    question: 'Should we go deeper, move on, or pause?',
+    line: 'The room has spoken. Should we go deeper, move on, or pause?',
+    expected: 'Curious leads into the closing decision.',
+    distribution: { spark: 3, curious: 5, stuck: 2 },
+  },
+])
+
+const SPEAKER_BEAT_BY_ID = new Map(SPEAKER_BEATS.map((beat) => [beat.id, beat]))
+
 const VALID_MOODS = new Set(PULSE_OPTIONS.map(({ id }) => id))
 const SEED_EVENTS = Object.freeze([
-  { id: 'seed-1', mood: 'curious', message: 'Where does this go next?', createdAt: '2026-12-10T19:00:00.000Z' },
-  { id: 'seed-2', mood: 'spark', message: 'That clicked.', createdAt: '2026-12-10T19:00:01.000Z' },
-  { id: 'seed-3', mood: 'stuck', message: 'One beat behind.', createdAt: '2026-12-10T19:00:02.000Z' },
-  { id: 'seed-4', mood: 'spark', message: 'Keep going.', createdAt: '2026-12-10T19:00:03.000Z' },
+  { id: 'seed-1', mood: 'curious', message: 'Where does this go next?', source: 'seed', createdAt: '2026-12-10T19:00:00.000Z' },
+  { id: 'seed-2', mood: 'spark', message: 'That clicked.', source: 'seed', createdAt: '2026-12-10T19:00:01.000Z' },
+  { id: 'seed-3', mood: 'stuck', message: 'One beat behind.', source: 'seed', createdAt: '2026-12-10T19:00:02.000Z' },
+  { id: 'seed-4', mood: 'spark', message: 'Keep going.', source: 'seed', createdAt: '2026-12-10T19:00:03.000Z' },
 ])
 const MAX_EVENTS = 400
 
@@ -21,6 +58,7 @@ function normalizeEvent(event) {
     id: String(event.id),
     mood: event.mood,
     message: String(event.message ?? '').trim().slice(0, 120),
+    source: event.source === 'seed' ? 'seed' : 'participant',
     createdAt: String(event.createdAt ?? event.created_at),
   }
 }
@@ -43,6 +81,7 @@ export function aggregatePulses(events, room = {}) {
     counts,
     total: valid.length,
     latest: valid.at(-1) ?? null,
+    seededTotal: valid.filter(({ source }) => source === 'seed').length,
     room: normalizeRoom(room),
   }
 }
@@ -112,10 +151,10 @@ function demoStore({ roomCode, storage, broadcastFactory, now, cryptoObject }) {
   }
   channel?.addEventListener?.('message', receive)
 
-  const append = (mood, message) => {
+  const append = (mood, message, source = 'participant') => {
     if (!emitter.room.acceptingPulses) throw new Error('This room is paused. Wait for the host to reopen the pulse.')
     if (!VALID_MOODS.has(mood)) throw new Error('Choose a valid pulse.')
-    const event = { id: randomId(cryptoObject), mood, message, createdAt: now().toISOString() }
+    const event = { id: randomId(cryptoObject), mood, message, source: source === 'seed' ? 'seed' : 'participant', createdAt: now().toISOString() }
     emitter.append(event); persist(); channel?.postMessage?.({ type: 'pulse', event })
     return event
   }
@@ -127,6 +166,21 @@ function demoStore({ roomCode, storage, broadcastFactory, now, cryptoObject }) {
   const replaceEvents = (events) => {
     emitter.replaceEvents(events); persist(); channel?.postMessage?.({ type: 'reset', events })
   }
+  const loadSpeakerBeat = (beatId) => {
+    const beat = SPEAKER_BEAT_BY_ID.get(beatId)
+    if (!beat) throw new Error('Choose a valid speaker beat.')
+    let offset = 0
+    const events = Object.entries(beat.distribution).flatMap(([mood, count]) => Array.from({ length: count }, (_, index) => ({
+      id: `beat-${beat.id}-${mood}-${index + 1}`,
+      mood,
+      message: index === 0 ? beat.expected : '',
+      source: 'seed',
+      createdAt: new Date(Date.UTC(2026, 11, 10, 20, 0, offset++)).toISOString(),
+    })))
+    replaceEvents(events)
+    updateRoom({ question: beat.question, resultsVisible: true, acceptingPulses: true })
+    return beat
+  }
 
   return {
     mode: 'demo', connectionStatus: 'demo', roomCode, roomExists: true,
@@ -136,22 +190,26 @@ function demoStore({ roomCode, storage, broadcastFactory, now, cryptoObject }) {
     async injectDemoPulse() {
       const moods = ['spark', 'curious', 'stuck']
       const mood = moods[emitter.events.length % moods.length]
-      return append(mood, { spark: 'That landed.', curious: 'Tell me more.', stuck: 'Pause here.' }[mood])
+      return append(mood, { spark: 'That landed.', curious: 'Tell me more.', stuck: 'Pause here.' }[mood], 'seed')
     },
     async updateQuestion(question) { return updateRoom({ question: String(question).trim().slice(0, 140) || DEFAULT_QUESTION }) },
     async setResultsVisible(resultsVisible) { return updateRoom({ resultsVisible: Boolean(resultsVisible) }) },
     async setAcceptingPulses(acceptingPulses) { return updateRoom({ acceptingPulses: Boolean(acceptingPulses) }) },
     async clearPulses() { replaceEvents([]) },
     async resetDemo() { replaceEvents(SEED_EVENTS.map((event) => ({ ...event }))); updateRoom({ question: DEFAULT_QUESTION, resultsVisible: true, acceptingPulses: true }) },
+    async loadSpeakerBeat(beatId) { return loadSpeakerBeat(beatId) },
     async createRoom() { return emitter.room },
-    async authorizeHost() { return true },
+    async authorizeHost(hostCode) {
+      if (String(hostCode || '').length < 8) throw new Error('Enter an 8+ character rehearsal code.')
+      return true
+    },
     async destroy() { channel?.removeEventListener?.('message', receive); channel?.close?.() },
   }
 }
 
 async function supabaseStore({ roomCode, url, key, createClient }) {
   const client = createClient(url, key)
-  const eventColumns = 'id,mood,message,created_at'
+  const eventColumns = 'id,mood,message,source,created_at'
   const roomColumns = 'room_code,question,results_visible,accepting_pulses,updated_at'
   const [{ data: pulses, error: pulseError }, { data: roomRow, error: roomError }] = await Promise.all([
     client.from('pulses').select(eventColumns).eq('room_code', roomCode).order('created_at', { ascending: true }).limit(MAX_EVENTS),
@@ -220,6 +278,12 @@ async function supabaseStore({ roomCode, url, key, createClient }) {
     async setAcceptingPulses(value, hostCode) { await hostRpc('accepting', hostCode, { value }); await reload() },
     async clearPulses(hostCode) { await hostRpc('clear', hostCode); await reload() },
     async resetDemo(hostCode) { await hostRpc('seed', hostCode); await reload() },
+    async loadSpeakerBeat(beatId, hostCode) {
+      if (!SPEAKER_BEAT_BY_ID.has(beatId)) throw new Error('Choose a valid speaker beat.')
+      await hostRpc('beat', hostCode, { beat: beatId })
+      await reload()
+      return SPEAKER_BEAT_BY_ID.get(beatId)
+    },
     async destroy() { await channel.unsubscribe(); await client.removeChannel(channel) },
   }
 }

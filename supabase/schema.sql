@@ -22,6 +22,7 @@ create table if not exists public.pulses (
   room_code text not null references public.rooms(room_code) on delete cascade,
   mood text not null check (mood in ('spark', 'curious', 'stuck')),
   message text not null default '' check (char_length(message) <= 120),
+  source text not null default 'participant' check (source in ('participant', 'seed')),
   created_at timestamptz not null default now()
 );
 
@@ -44,6 +45,7 @@ with check (
   room_code ~ '^[a-z0-9-]{3,48}$'
   and mood in ('spark', 'curious', 'stuck')
   and char_length(message) <= 120
+  and source = 'participant'
   and exists (select 1 from public.rooms where rooms.room_code = pulses.room_code and rooms.accepting_pulses)
 );
 
@@ -83,7 +85,7 @@ create or replace function public.room_host_action(
 language plpgsql security definer
 set search_path = public, extensions
 as $$
-declare stored_hash text; new_question text;
+declare stored_hash text; new_question text; beat_id text;
 begin
   select host_code_hash into stored_hash from public.room_host_keys where room_code = p_room_code;
   if stored_hash is null or crypt(p_host_code, stored_hash) <> stored_hash then raise exception 'host authorization failed'; end if;
@@ -103,12 +105,45 @@ begin
       update public.rooms set updated_at = now() where room_code = p_room_code;
     when 'seed' then
       delete from public.pulses where room_code = p_room_code;
-      insert into public.pulses (room_code, mood, message) values
-        (p_room_code, 'curious', 'Where does this go next?'),
-        (p_room_code, 'spark', 'That clicked.'),
-        (p_room_code, 'stuck', 'One beat behind.'),
-        (p_room_code, 'spark', 'Keep going.');
+      insert into public.pulses (room_code, mood, message, source) values
+        (p_room_code, 'curious', 'Where does this go next?', 'seed'),
+        (p_room_code, 'spark', 'That clicked.', 'seed'),
+        (p_room_code, 'stuck', 'One beat behind.', 'seed'),
+        (p_room_code, 'spark', 'Keep going.', 'seed');
       update public.rooms set question = 'Where are you right now?', results_visible = true, accepting_pulses = true, updated_at = now() where room_code = p_room_code;
+    when 'beat' then
+      beat_id := coalesce(p_payload->>'beat', '');
+      delete from public.pulses where room_code = p_room_code;
+      case beat_id
+        when 'curiosity-introduction' then
+          insert into public.pulses (room_code, mood, message, source)
+          select p_room_code, mood, message, 'seed' from (values
+            ('spark','Curiosity is warming up.'),('spark',''),
+            ('curious','Curious leads while the audience joins.'),('curious',''),('curious',''),('curious',''),('curious',''),('curious',''),
+            ('stuck','')) seeded(mood,message);
+          new_question := 'What are you curious about right now?';
+        when 'tension-confusion' then
+          insert into public.pulses (room_code, mood, message, source)
+          select p_room_code, mood, message, 'seed' from (values
+            ('spark',''),('curious',''),('curious',''),
+            ('stuck','Stuck rises and gives the presenter a visible recovery cue.'),('stuck',''),('stuck',''),('stuck',''),('stuck',''),('stuck','')) seeded(mood,message);
+          new_question := 'Where did I lose you?';
+        when 'reveal-spark' then
+          insert into public.pulses (room_code, mood, message, source)
+          select p_room_code, mood, message, 'seed' from (values
+            ('spark','Spark takes the lead at the technical reveal.'),('spark',''),('spark',''),('spark',''),('spark',''),('spark',''),('spark',''),
+            ('curious',''),('curious',''),('stuck','')) seeded(mood,message);
+          new_question := 'What just clicked?';
+        when 'decision-curiosity' then
+          insert into public.pulses (room_code, mood, message, source)
+          select p_room_code, mood, message, 'seed' from (values
+            ('spark',''),('spark',''),('spark',''),
+            ('curious','Curious leads into the closing decision.'),('curious',''),('curious',''),('curious',''),('curious',''),
+            ('stuck',''),('stuck','')) seeded(mood,message);
+          new_question := 'Should we go deeper, move on, or pause?';
+        else raise exception 'unsupported speaker beat';
+      end case;
+      update public.rooms set question = new_question, results_visible = true, accepting_pulses = true, updated_at = now() where room_code = p_room_code;
     else raise exception 'unsupported host action';
   end case;
   return jsonb_build_object('ok', true, 'action', p_action, 'room_code', p_room_code);
