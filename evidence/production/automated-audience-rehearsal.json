@@ -1,0 +1,49 @@
+{
+  "schema": "room-pulse.automated-audience-rehearsal/1",
+  "observedAt": "2026-12-10T21:38:39.265Z",
+  "origin": "https://pulse.lgtm.build/",
+  "status": "passed",
+  "automatedListeners": 3,
+  "humanListeners": 0,
+  "humanValidation": "pending",
+  "beats": [
+    {
+      "beat": "curiosity-introduction",
+      "seeded": 9,
+      "listenerActions": 3,
+      "total": 12,
+      "leadingMood": "curious",
+      "leadingCount": 9
+    },
+    {
+      "beat": "tension-confusion",
+      "seeded": 9,
+      "listenerActions": 3,
+      "total": 12,
+      "leadingMood": "stuck",
+      "leadingCount": 9
+    },
+    {
+      "beat": "reveal-spark",
+      "seeded": 10,
+      "listenerActions": 3,
+      "total": 13,
+      "leadingMood": "spark",
+      "leadingCount": 10
+    },
+    {
+      "beat": "decision-curiosity",
+      "seeded": 10,
+      "listenerActions": 3,
+      "total": 13,
+      "leadingMood": "curious",
+      "leadingCount": 8
+    }
+  ],
+  "distinctions": [
+    "seed rows remain labeled seed",
+    "listener rows remain participant",
+    "separate display converges through Supabase Realtime"
+  ],
+  "secretsRecorded": false
+}

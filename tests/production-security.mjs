@@ -21,6 +21,11 @@ const wrongRpc = await fetch(`${supabaseOrigin}/rest/v1/rpc/room_host_action`, {
 })
 if (wrongRpc.status < 400) throw new Error(`wrong host code unexpectedly accepted (${wrongRpc.status})`)
 
+const spoofedSeed = await fetch(`${supabaseOrigin}/rest/v1/pulses`, {
+  method: 'POST', headers: { ...headers, Prefer: 'return=representation' }, body: JSON.stringify({ room_code: 'builder-day', mood: 'spark', message: 'spoofed seed', source: 'seed' }),
+})
+if (spoofedSeed.status < 400) throw new Error(`anonymous seed provenance spoof unexpectedly accepted (${spoofedSeed.status})`)
+
 const anonymousMutation = await fetch(`${supabaseOrigin}/rest/v1/rooms?room_code=eq.builder-day`, {
   method: 'PATCH', headers: { ...headers, Prefer: 'return=representation' }, body: JSON.stringify({ question: 'unauthorized mutation' }),
 })
@@ -52,6 +57,7 @@ const receipt = {
   checks: {
     privateVerifierTableRead: { status: privateRead.status, denied: true },
     wrongHostRpc: { status: wrongRpc.status, denied: true },
+    anonymousSeedSpoof: { status: spoofedSeed.status, denied: true },
     anonymousDirectMutation: { status: anonymousMutation.status, returnedRows: anonymousMutationRows.length, changedState: false },
     hostUiWrongCode: { controlsVisible: false, rejectionVisible: true },
   },

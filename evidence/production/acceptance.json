@@ -1,6 +1,6 @@
 {
   "schema": "room-pulse.production-acceptance/1",
-  "observedAt": "2026-12-10T21:26:03.699Z",
+  "observedAt": "2026-12-10T21:38:27.223Z",
   "origin": "https://pulse.lgtm.build/",
   "status": "passed",
   "backend": "supabase-staging.vantage.3vs.io",
@@ -11,6 +11,9 @@
   ],
   "gates": [
     "host authorization",
+    "four speaker beats",
+    "seed provenance",
+    "dual QR routes",
     "competition question",
     "live Realtime update",
     "hide/reveal",
@@ -19,6 +22,7 @@
   ],
   "artifacts": {
     "atlas/": 200,
+    "builder-day/": 200,
     "field-operations/room-pulse-field-operations.ipynb": 200,
     "artifacts/idfw/artifact-manifest.json": 200
   },

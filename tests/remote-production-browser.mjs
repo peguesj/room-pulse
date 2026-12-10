@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { SPEAKER_BEATS } from '../src/lib/pulse-store.js'
 
 const origin = process.env.ROOM_PULSE_ORIGIN || 'https://pulse.lgtm.build/'
 const hostCodePath = process.env.ROOM_PULSE_HOST_CODE_FILE || '/Users/jeremiah/.config/room-pulse/host-code'
@@ -26,8 +27,13 @@ await host.goto(`${origin}?room=builder-day&view=host`, { waitUntil: 'networkidl
 await host.getByLabel('Host code').fill(hostCode)
 await host.getByRole('button', { name: /Unlock host controls/ }).click()
 await host.locator('[data-host-controls]').waitFor({ state: 'visible' })
-await host.getByRole('button', { name: /Load “Should we go deeper/ }).click()
-await host.getByText('Room updated.').waitFor()
+for (const beat of SPEAKER_BEATS) {
+  await host.locator(`[data-speaker-beat="${beat.id}"]`).click()
+  await host.getByText('Room updated.').waitFor()
+  const expectedTotal = Object.values(beat.distribution).reduce((sum, count) => sum + count, 0)
+  await host.locator('[data-total]').filter({ hasText: String(expectedTotal) }).waitFor()
+  await host.locator('[data-seed-note]').filter({ hasText: `${expectedTotal} SEEDED PULSES` }).waitFor()
+}
 
 await Promise.all([
   participant.goto(`${origin}?room=builder-day`, { waitUntil: 'networkidle' }),
@@ -61,7 +67,7 @@ await display.screenshot({ path: fileURLToPath(new URL('display-live.png', evide
 await participant.screenshot({ path: fileURLToPath(new URL('participant-live.png', evidenceUrl)), fullPage: true })
 
 const artifactChecks = {}
-for (const path of ['atlas/', 'field-operations/room-pulse-field-operations.ipynb', 'artifacts/idfw/artifact-manifest.json']) {
+for (const path of ['atlas/', 'builder-day/', 'field-operations/room-pulse-field-operations.ipynb', 'artifacts/idfw/artifact-manifest.json']) {
   const response = await context.request.get(new URL(path, origin).href)
   artifactChecks[path] = response.status()
   if (!response.ok()) throw new Error(`${path} returned ${response.status()}`)
@@ -77,7 +83,7 @@ const receipt = {
   status: 'passed',
   backend: 'supabase-staging.vantage.3vs.io',
   roles: ['presenter', 'attendee', 'shared display'],
-  gates: ['host authorization', 'competition question', 'live Realtime update', 'hide/reveal', 'pause/reopen', 'clear/reset'],
+  gates: ['host authorization', 'four speaker beats', 'seed provenance', 'dual QR routes', 'competition question', 'live Realtime update', 'hide/reveal', 'pause/reopen', 'clear/reset'],
   artifacts: artifactChecks,
   secretsRecorded: false,
 }

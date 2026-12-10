@@ -3,16 +3,18 @@
 - Observed: 2026-12-10 16:14 America/New_York
 - Public app: https://pulse.lgtm.build/
 - Runtime owner: Plesk on `3vs-do` (`68.183.24.135`)
-- Source commit: `6137d5b21767`
-- Built artifact digest: `b57f62a999627e20043f38dd05b610a63ceeeefedd08ea2949510218ccd5dbe4`
-- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/6137d5b21767-b57f62a99962`
+- Source commit: `04a4fbb96d26`
+- Built artifact digest: `d235a961f494bc811eef5e2309bb8124ba572e27960d7ea7f2344fe4317f0084`
+- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/04a4fbb96d26-d235a961f494`
 - Supabase endpoint: `https://supabase-staging.vantage.3vs.io`
 - Qualifying features: Database and Realtime; RLS and protected host RPCs are also active.
 - Realtime DELETE migration: `3bd211a81740d9f489889c0b7bdca9f08730b5bb5dd283cb8e948b101d1608f6`
+- Speaker beats and provenance migration: `8e6ade173894cd65eb8d98c59293ae7a1f88983d10cfbd328b12e73583f5a620`
 - Production browser acceptance: `evidence/production/acceptance.json` — passed.
 - Production responsive/accessibility audit: `evidence/production/quality.json` — passed across mobile participant, desktop participant, wide display, and mobile host authentication.
 - Production observability receipt: `evidence/production/observability.json` — process, endpoint, and Supabase telemetry axes passed independently.
 - Production security receipt: `evidence/production/security.json` — private verifier reads, invalid host RPCs, and direct anonymous mutations were denied without changing room state; rejected UI authorization kept controls hidden.
+- Automated audience rehearsal: `evidence/production/automated-audience-rehearsal.json` — three simulated listeners exercised all four speaker beats while seed and participant provenance remained distinct. Human rehearsal remains separately pending.
 - Published companion artifacts: Visual Atlas, IDFW manifest, and field-operations notebook — HTTP 200.
 - TLS, HTTP-to-HTTPS routing, CSP, frame denial, MIME sniffing denial, and no-store HTML caching were observed on the public origin.
 - No private host code, service-role key, or DNS credential is recorded in this receipt or the client bundle.
