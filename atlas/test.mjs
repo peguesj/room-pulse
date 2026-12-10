@@ -20,6 +20,7 @@ await run('library search, hotspot, export and context',async()=>{
  const page=await browser.newPage({acceptDownloads:true});await page.goto('http://127.0.0.1:4173/atlas/standalone.html');
  const input=page.getByLabel('Search screens');await input.fill('not-a-screen');if(!(await page.getByText('No screens match.').isVisible()))throw new Error('empty search missing');await page.getByRole('button',{name:'Clear search'}).click();
  await page.getByRole('button',{name:/Participant · Ready/}).click();await page.getByRole('button',{name:'Reading view'}).click();if(!(await page.getByText('Authorized facts').isVisible()))throw new Error('reading view failed');await page.getByRole('button',{name:'Reading view'}).click();await page.getByRole('button',{name:'Choose Spark'}).click();if(!page.url().includes('screen=participant-submitting'))throw new Error('hotspot failed');
+ await page.getByRole('button',{name:/Participant · Ready/}).click();const popupPromise=page.waitForEvent('popup');await page.getByRole('button',{name:'Expand'}).click();const popup=await popupPromise;await popup.waitForLoadState();if(await popup.locator('svg').count()!==1)throw new Error('expanded canvas missing');await popup.close();
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export editable SVG'}).click();if(!(await download).suggestedFilename().endsWith('.svg'))throw new Error('SVG export failed');await page.close()
 })
 await run('deep link, history, branch and denied authority',async()=>{
