@@ -1,0 +1,38 @@
+{
+  "docId": "IDPC-ROOM-PULSE-001",
+  "version": "1.0.0",
+  "revision": "a594c63",
+  "date": "2026-12-10T21:00:03Z",
+  "projectName": "Room Pulse",
+  "defaultGenerators": ["visual-atlas", "field-operations-notebook"],
+  "typeTools": [
+    {"tool": "Vite", "subType": "static-web-build", "config": {"basePath": "/"}},
+    {"tool": "Supabase", "subType": "postgres-realtime", "config": {"publicTables": ["rooms", "pulses"], "privateTables": ["room_host_keys"]}},
+    {"tool": "OpenRig", "subType": "materialized-topology", "config": {"rigId": "01M9GVVB7TDWT7RCEY3WQYZR83", "seatCount": 12}},
+    {"tool": "VisualAtlas", "subType": "hosted-and-offline", "config": {"contract": "visual-atlas/1", "atlasVersion": "1.0.0"}}
+  ],
+  "environment": {
+    "deploymentHost": "3vs-plesk",
+    "deploymentProvider": "DigitalOcean",
+    "publicOrigin": "https://pulse.lgtm.build",
+    "supabaseOrigin": "https://supabase-staging.vantage.3vs.io",
+    "credentialReferences": ["VITE_SUPABASE_ANON_KEY", "ROOM_PULSE_HOST_CODE"],
+    "credentialValuesStored": false
+  },
+  "security": {
+    "browserCredential": "public-anon-key-reference-only",
+    "rowLevelSecurity": true,
+    "hostVerifier": "bcrypt-hash-private-table",
+    "hostMutations": "bounded-security-definer-rpc",
+    "serviceRoleInBrowser": false,
+    "evidenceRedaction": true
+  },
+  "projectActions": [
+    {"artifactId": "IDFPJ-ROOM-PULSE", "actionType": "validate", "inputRefs": ["idfw/room-pulse.idfpj.json"], "actionParams": {"schema": "IDFPJ.schema.jsonc"}},
+    {"artifactId": "IDDC-ROOM-PULSE-TOPOLOGY", "actionType": "render", "inputRefs": ["idfw/diagrams/topology.iddc.json", "rig/rig.yaml"], "actionParams": {"format": "mermaid"}},
+    {"artifactId": "FIELD-OPS-NOTEBOOK", "actionType": "execute-read-only", "inputRefs": ["output/jupyter-notebook/room-pulse-field-operations.ipynb", "evidence/shooting-range-gates.json"], "actionParams": {"externalMutations": false}}
+  ],
+  "versionControl": [
+    {"version": "1.0.0", "revision": "a594c63", "date": "2026-12-10T21:00:03Z", "changeDescription": "Initial deployment-bound IDFW artifact set"}
+  ]
+}

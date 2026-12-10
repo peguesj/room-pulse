@@ -1,0 +1,20 @@
+{
+  "schema": "room-pulse.idfw-artifacts/1",
+  "projectId": "builder-day-full-send",
+  "sourceRevision": "a594c63f3d2567acb55338ec6ddaed26c64c1ddd",
+  "frameworkSource": "/Users/jeremiah/Developer/idfw/idea-framework",
+  "frameworkSchemaVersion": "2.1.1",
+  "artifacts": [
+    {"id": "IDFPJ-ROOM-PULSE", "kind": "project-journey", "path": "idfw/room-pulse.idfpj.json", "schema": "IDFPJ.schema.jsonc"},
+    {"id": "IDPC-ROOM-PULSE", "kind": "project-config", "path": "idfw/room-pulse.idpc.json", "schema": "IDPC.schema.json"},
+    {"id": "IDDC-TOPOLOGY", "kind": "diagram-config", "path": "idfw/diagrams/topology.iddc.json", "schema": "IDDC.schema.json"},
+    {"id": "IDDC-REALTIME", "kind": "diagram-config", "path": "idfw/diagrams/realtime-sequence.iddc.json", "schema": "IDDC.schema.json"},
+    {"id": "DIAGRAM-TOPOLOGY", "kind": "diagram-source", "path": "idfw/diagrams/topology.mmd", "schema": null},
+    {"id": "FIELD-OPS-NOTEBOOK", "kind": "analysis-notebook", "path": "output/jupyter-notebook/room-pulse-field-operations.ipynb", "schema": "nbformat/4"}
+  ],
+  "actions": [
+    {"id": "validate-idfw", "mode": "read-only", "inputs": ["IDFPJ-ROOM-PULSE", "IDPC-ROOM-PULSE", "IDDC-TOPOLOGY", "IDDC-REALTIME"], "result": "evidence/idfw/validation.json"},
+    {"id": "execute-field-ops-notebook", "mode": "read-only", "inputs": ["FIELD-OPS-NOTEBOOK"], "result": "executed notebook outputs"}
+  ],
+  "secrets": {"stored": false, "credentialReferencesOnly": true}
+}

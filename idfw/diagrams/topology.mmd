@@ -1,0 +1,12 @@
+flowchart LR
+  Participant[Participant browser] -->|bounded pulse insert| API[Supabase PostgREST]
+  Host[Host browser] -->|host RPC + verifier| API
+  API --> RLS[Postgres RLS / RPC]
+  RLS --> DB[(rooms + pulses)]
+  DB -->|Postgres Changes| RT[Supabase Realtime]
+  RT --> Display[Shared display]
+  Product[Product dev pod] --> Range[Shooting range gates]
+  Platform[Platform dev pod] --> Range
+  Atlas[Experience / Atlas pod] --> Range
+  Range --> Release[Immutable 3vs-do release]
+  Release --> Origin[pulse.lgtm.build]

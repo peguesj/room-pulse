@@ -1,0 +1,20 @@
+{
+  "schema": "room-pulse.notebook-execution/1",
+  "notebook": "output/jupyter-notebook/room-pulse-field-operations.ipynb",
+  "executedAt": "2026-12-10T21:00:03Z",
+  "runner": "Python 3 sequential code-cell execution",
+  "workingDirectory": "/Volumes/Untitled 2/Developer/builder-day-full-send",
+  "codeCells": 5,
+  "status": "passed",
+  "externalNetworkCalls": 0,
+  "externalMutations": 0,
+  "credentialValuesRead": 0,
+  "observedSummary": {
+    "rigNodes": 12,
+    "productBrowserStatus": "passed",
+    "idfwArtifactCount": 6,
+    "gateCountsAtExecution": {"pending": 10},
+    "deploymentReceiptPresent": false
+  },
+  "qualification": "The notebook will report newer gate and deployment evidence when those local evidence files are updated and it is rerun."
+}

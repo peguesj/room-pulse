@@ -1,0 +1,17 @@
+{
+  "schema": "room-pulse.idfw-validation/1",
+  "observedAt": "2026-12-10T21:00:03Z",
+  "validator": "jsonschema Draft202012Validator via uv isolated environment",
+  "frameworkRoot": "/Users/jeremiah/Developer/idfw/idea-framework",
+  "results": [
+    {"artifact":"idfw/room-pulse.idfpj.json","schema":"IDFPJ.schema.jsonc","status":"passed","errors":0},
+    {"artifact":"idfw/room-pulse.idpc.json","schema":"IDPC.schema.json","status":"passed","errors":0},
+    {"artifact":"idfw/diagrams/topology.iddc.json","schema":"IDDC.schema.json","status":"passed","errors":0},
+    {"artifact":"idfw/diagrams/realtime-sequence.iddc.json","schema":"IDDC.schema.json","status":"passed","errors":0}
+  ],
+  "qualifications": [
+    "Schema validation establishes document shape, not project adoption or runtime completion.",
+    "Credential references contain names only; no credential values are stored.",
+    "The Mermaid source is listed in the artifact manifest but has no IDFW JSON schema validation step."
+  ]
+}

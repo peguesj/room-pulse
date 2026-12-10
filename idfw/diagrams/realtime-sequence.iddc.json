@@ -1,0 +1,11 @@
+{
+  "diagId": "IDDC-ROOM-PULSE-REALTIME-001",
+  "diagramName": "Participant to Realtime to Display Sequence",
+  "typeTool": "Mermaid",
+  "diagramType": "sequence",
+  "generatorLibId": "mermaid-sequence-v1",
+  "purposeDescription": "Documents the bounded anonymous pulse insert, RLS evaluation, Postgres Changes publication and independent display update.",
+  "relevantSection": "Realtime Acceptance Gate",
+  "lastUpdated": "2026-12-10T21:00:03Z",
+  "diagramStatus": "implemented"
+}

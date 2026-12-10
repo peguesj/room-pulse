@@ -1,0 +1,32 @@
+{
+  "id": "RoomPulse_Realtime_Event_Product",
+  "name": "Room Pulse Realtime Event Product Journey",
+  "description": "A deployment-bound journey from audience pulse submission through Supabase Realtime, host control, shared display, Visual Atlas review and evidence-gated field operations.",
+  "variables": {
+    "RealtimeComplexity": 8,
+    "AudienceParticipation": 9,
+    "SecurityBoundary": 8,
+    "FieldOperationsReadiness": 8,
+    "PrototypeTimeboxMinutes": 90
+  },
+  "keyComponents": [
+    "FRS",
+    "TAD",
+    "SCD",
+    "UXD",
+    "GOV",
+    "VISUAL_ATLAS",
+    "FIELD_OPERATIONS_NOTEBOOK"
+  ],
+  "axisCoordinates": {
+    "RealtimeFit": 10,
+    "LiveDemoClarity": 10,
+    "Security": 8,
+    "OperationalEvidence": 8
+  },
+  "useCases": [
+    "Audience members submit bounded reactions and see the shared display update in real time",
+    "A host changes the active prompt, reveal state and response gate through an authorized RPC",
+    "Operators deploy an immutable web release and bind schema, Atlas and browser evidence to one source revision"
+  ]
+}

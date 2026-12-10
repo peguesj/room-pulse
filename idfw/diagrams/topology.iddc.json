@@ -1,0 +1,11 @@
+{
+  "diagId": "IDDC-ROOM-PULSE-TOPOLOGY-001",
+  "diagramName": "Room Pulse Local and Remote Field Operations Topology",
+  "typeTool": "Mermaid",
+  "diagramType": "flowchart",
+  "generatorLibId": "mermaid-flowchart-v1",
+  "purposeDescription": "Shows the participant, host and display clients, the DigitalOcean Supabase boundary, the materialized OpenRig development pods and the evidence-gated release path.",
+  "relevantSection": "Field Operations and Runtime Architecture",
+  "lastUpdated": "2026-12-10T21:00:03Z",
+  "diagramStatus": "implemented"
+}
