@@ -36,10 +36,59 @@ pods:
       - from: integration-lead
         to: gate-watch-coordination
         kind: delegates_to
+  - id: field-operations
+    label: Remote platform and release operations
+    members:
+      - id: remote-supabase
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: product-completion
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: visual-atlas
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: shooting-range
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+    edges:
+      - from: remote-supabase
+        to: shooting-range
+        kind: delegates_to
+      - from: product-completion
+        to: shooting-range
+        kind: delegates_to
+      - from: visual-atlas
+        to: shooting-range
+        kind: delegates_to
 edges:
   - from: discovery.idea-inventory
     to: delivery.integration-lead
     kind: delegates_to
   - from: discovery.ranking-framework
+    to: delivery.integration-lead
+    kind: delegates_to
+  - from: delivery.integration-lead
+    to: field-operations.remote-supabase
+    kind: delegates_to
+  - from: delivery.integration-lead
+    to: field-operations.product-completion
+    kind: delegates_to
+  - from: delivery.integration-lead
+    to: field-operations.visual-atlas
+    kind: delegates_to
+  - from: field-operations.shooting-range
     to: delivery.integration-lead
     kind: delegates_to

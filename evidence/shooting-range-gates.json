@@ -1,0 +1,36 @@
+{
+  "schema": "room-pulse.shooting-range/1",
+  "projectId": "builder-day-full-send",
+  "goalThreadId": "01a261a8-9eb2-7ca1-9393-4a2493217982",
+  "authority": {
+    "source": "Direct user instruction in the current chat on 2026-12-10",
+    "mode": "auto-approve-routine-in-scope",
+    "scope": "Room Pulse code, data migration, Atlas, deployment, observability, testing, and release gates only",
+    "exclusions": [
+      "unrelated projects or services",
+      "foreign process adoption or termination",
+      "credential disclosure",
+      "paid resource expansion",
+      "Garden control weakening"
+    ]
+  },
+  "rig": {
+    "name": "builder-day-full-send",
+    "id": "01M9GVMWZG4F9YTCP10ZCXS57H",
+    "nodes": 8,
+    "state": "materialized",
+    "runtimeSeatsLaunched": false
+  },
+  "gates": [
+    {"id":"source-integrity","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"product-completeness","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"supabase-schema-security","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"remote-runtime-ownership","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"deployment","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"realtime-cross-client","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"responsive-accessibility","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"visual-atlas-parity","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"observability-readiness","status":"pending","approval":"preauthorized","evidence":[]},
+    {"id":"release-candidate","status":"pending","approval":"preauthorized","evidence":[]}
+  ]
+}
