@@ -1,6 +1,6 @@
 {
   "schema": "room-pulse.production-acceptance/1",
-  "observedAt": "2026-12-10T21:41:07.318Z",
+  "observedAt": "2026-12-10T21:42:39.958Z",
   "origin": "https://pulse.lgtm.build/",
   "status": "passed",
   "backend": "supabase-staging.vantage.3vs.io",

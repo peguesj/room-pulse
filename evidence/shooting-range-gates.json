@@ -22,7 +22,7 @@
     "runtimeSeatsLaunched": false
   },
   "gates": [
-    {"id":"source-integrity","status":"passed","approval":"preauthorized","evidence":["git:04a4fbb96d26"]},
+    {"id":"source-integrity","status":"passed","approval":"preauthorized","evidence":["git:417ac686b7bb"]},
     {"id":"product-completeness","status":"passed","approval":"preauthorized","evidence":["evidence/production/acceptance.json","evidence/production/automated-audience-rehearsal.json","docs/builder-day-runbook.md"]},
     {"id":"supabase-schema-security","status":"passed","approval":"preauthorized","evidence":["supabase/schema.sql","supabase/migrations/202612102118_realtime_delete_rows.sql","supabase/migrations/202612102200_speaker_demo_beats.sql","evidence/production/security.json"]},
     {"id":"remote-runtime-ownership","status":"passed","approval":"preauthorized","evidence":["evidence/remote-fieldops-discovery.md","evidence/production/deployment-receipt.md"]},
