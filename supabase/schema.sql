@@ -46,6 +46,7 @@ with check (
 revoke all on public.room_host_keys from anon, authenticated;
 revoke insert, update, delete on public.rooms from anon, authenticated;
 revoke update, delete on public.pulses from anon, authenticated;
+grant usage on schema public to anon, authenticated;
 grant select on public.rooms, public.pulses to anon, authenticated;
 grant insert on public.pulses to anon, authenticated;
 

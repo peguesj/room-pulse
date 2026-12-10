@@ -8,6 +8,7 @@ test('Supabase contract isolates host verifier and protects mutations behind RPC
   const sql = await readFile(new URL('supabase/schema.sql', root), 'utf8')
   assert.match(sql, /create table if not exists public\.room_host_keys/)
   assert.match(sql, /revoke all on public\.room_host_keys from anon, authenticated/)
+  assert.match(sql, /grant usage on schema public to anon, authenticated/)
   assert.match(sql, /security definer/)
   assert.match(sql, /crypt\(p_host_code, stored_hash\)/)
   assert.doesNotMatch(sql, /publication supabase_realtime add table public\.room_host_keys/)
