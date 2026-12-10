@@ -1,0 +1,26 @@
+{
+  "schema": "room-pulse.product-completion/1",
+  "observedAt": "2026-12-10T20:55:00Z",
+  "surfaces": ["participant", "display", "host"],
+  "hostCapabilities": ["authorize", "create-room", "update-question", "hide-reveal-results", "pause-reopen-responses", "clear-pulses", "seed-demo"],
+  "backend": {
+    "publicTables": ["rooms", "pulses"],
+    "privateTables": ["room_host_keys"],
+    "realtimeTables": ["rooms", "pulses"],
+    "hostAuthorization": "bcrypt verifier through bounded security-definer RPC",
+    "secretValuesRecorded": false
+  },
+  "verification": {
+    "focusedNodeTests": { "passed": 4, "failed": 0 },
+    "viteProductionBuild": "passed",
+    "browserJourney": {
+      "status": "passed",
+      "flows": ["host", "participant", "display", "question", "hide-results", "pause", "clear", "seed"]
+    }
+  },
+  "limits": [
+    "Live remote Supabase schema application and Realtime behavior require deployment-lane verification.",
+    "Public participation requires upstream throttling and retention policy before an internet-wide launch.",
+    "No plaintext host code is stored in source, evidence, environment examples, or Realtime tables."
+  ]
+}

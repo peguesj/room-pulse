@@ -36,42 +36,81 @@ pods:
       - from: integration-lead
         to: gate-watch-coordination
         kind: delegates_to
-  - id: field-operations
-    label: Remote platform and release operations
+  - id: development-product
+    label: Product application development
     members:
-      - id: remote-supabase
+      - id: frontend-implementation
         agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
         profile: default
         runtime: codex
         cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
         restore_policy: resume_if_possible
-      - id: product-completion
-        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
-        profile: default
-        runtime: codex
-        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
-        restore_policy: resume_if_possible
-      - id: visual-atlas
-        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
-        profile: default
-        runtime: codex
-        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
-        restore_policy: resume_if_possible
-      - id: shooting-range
+      - id: interaction-verification
         agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
         profile: default
         runtime: codex
         cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
         restore_policy: resume_if_possible
     edges:
-      - from: remote-supabase
-        to: shooting-range
+      - from: frontend-implementation
+        to: interaction-verification
         kind: delegates_to
-      - from: product-completion
-        to: shooting-range
+  - id: development-platform
+    label: Supabase and deployment development
+    members:
+      - id: supabase-integration
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: remote-deployment
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+    edges:
+      - from: supabase-integration
+        to: remote-deployment
         kind: delegates_to
+  - id: development-experience
+    label: Visual Atlas and experience development
+    members:
+      - id: visual-atlas
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: atlas-acceptance
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+    edges:
       - from: visual-atlas
-        to: shooting-range
+        to: atlas-acceptance
+        kind: delegates_to
+  - id: release-operations
+    label: Shooting range and release field operations
+    members:
+      - id: shooting-range
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+      - id: release-record
+        agent_ref: path:/opt/homebrew/lib/node_modules/@openrig/cli/daemon/specs/agents/orchestration/orchestrator
+        profile: default
+        runtime: codex
+        cwd: /Volumes/Untitled 2/Developer/builder-day-full-send
+        restore_policy: resume_if_possible
+    edges:
+      - from: shooting-range
+        to: release-record
         kind: delegates_to
 edges:
   - from: discovery.idea-inventory
@@ -81,14 +120,23 @@ edges:
     to: delivery.integration-lead
     kind: delegates_to
   - from: delivery.integration-lead
-    to: field-operations.remote-supabase
+    to: development-product.frontend-implementation
     kind: delegates_to
   - from: delivery.integration-lead
-    to: field-operations.product-completion
+    to: development-platform.supabase-integration
     kind: delegates_to
   - from: delivery.integration-lead
-    to: field-operations.visual-atlas
+    to: development-experience.visual-atlas
     kind: delegates_to
-  - from: field-operations.shooting-range
+  - from: development-product.interaction-verification
+    to: release-operations.shooting-range
+    kind: delegates_to
+  - from: development-platform.remote-deployment
+    to: release-operations.shooting-range
+    kind: delegates_to
+  - from: development-experience.atlas-acceptance
+    to: release-operations.shooting-range
+    kind: delegates_to
+  - from: release-operations.release-record
     to: delivery.integration-lead
     kind: delegates_to

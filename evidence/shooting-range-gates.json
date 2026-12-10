@@ -16,8 +16,8 @@
   },
   "rig": {
     "name": "builder-day-full-send",
-    "id": "01M9GVMWZG4F9YTCP10ZCXS57H",
-    "nodes": 8,
+    "id": "01M9GVVB7TDWT7RCEY3WQYZR83",
+    "nodes": 12,
     "state": "materialized",
     "runtimeSeatsLaunched": false
   },

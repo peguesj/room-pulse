@@ -1,6 +1,6 @@
 import QRCode from 'qrcode'
 import './style.css'
-import { createPulseStore } from './lib/pulse-store.js'
+import { createPulseStore, DEFAULT_QUESTION } from './lib/pulse-store.js'
 
 const MOODS = {
   spark: { label: 'Spark', glyph: '✦', hint: 'I’m lit up' },
@@ -10,36 +10,62 @@ const MOODS = {
 
 const app = document.querySelector('#app')
 const params = new URLSearchParams(location.search)
-const displayMode = params.get('view') === 'display'
+const view = params.get('view') || 'participant'
+const displayMode = view === 'display'
+const hostMode = view === 'host'
 const store = await createPulseStore()
-const participantUrl = new URL(location.href)
-participantUrl.search = `?room=${encodeURIComponent(store.roomCode)}`
-const displayUrl = new URL(participantUrl)
-displayUrl.searchParams.set('view', 'display')
-document.querySelector('.skip-link').hidden = displayMode
+
+const urlFor = (targetView) => {
+  const url = new URL(location.href)
+  url.search = `?room=${encodeURIComponent(store.roomCode)}`
+  if (targetView !== 'participant') url.searchParams.set('view', targetView)
+  url.hash = ''
+  return url
+}
+const participantUrl = urlFor('participant')
+const displayUrl = urlFor('display')
+const hostUrl = urlFor('host')
+document.querySelector('.skip-link').hidden = displayMode || hostMode
+
+const hostKey = `room-pulse:${store.roomCode}:host-code`
+const fragmentHostCode = new URLSearchParams(location.hash.slice(1)).get('host')
+if (fragmentHostCode) {
+  sessionStorage.setItem(hostKey, fragmentHostCode)
+  history.replaceState(null, '', hostUrl.href)
+}
+let activeHostCode = sessionStorage.getItem(hostKey) || ''
+let hostAuthorized = store.mode === 'demo'
 
 app.innerHTML = `
   <div class="signal-field" aria-hidden="true"></div>
   <header class="topline">
-    <a class="wordmark" href="${displayMode ? participantUrl.href : displayUrl.href}" aria-label="Room Pulse home">
-      <span class="status-mark ${store.mode === 'supabase' ? 'is-live' : 'is-demo'}"></span> ROOM / PULSE
+    <a class="wordmark" href="${participantUrl.href}" aria-label="Room Pulse participant view">
+      <span class="status-mark ${store.mode === 'supabase' ? 'is-connecting' : 'is-demo'}" data-status-mark></span> ROOM / PULSE
     </a>
+    <nav class="view-nav" aria-label="Room views">
+      <a href="${participantUrl.href}" ${view === 'participant' ? 'aria-current="page"' : ''}>Join</a>
+      <a href="${displayUrl.href}" ${displayMode ? 'aria-current="page"' : ''}>Display</a>
+      <a href="${hostUrl.href}" ${hostMode ? 'aria-current="page"' : ''}>Host</a>
+    </nav>
     <div class="room-meta">
       <span>ROOM ${store.roomCode}</span>
-      <span class="mode-badge" data-mode>${store.mode === 'supabase' ? 'LIVE' : 'DEMO SIGNAL'}</span>
+      <span class="mode-badge" data-mode>${store.mode === 'supabase' ? 'CONNECTING' : 'DEMO SIGNAL'}</span>
     </div>
   </header>
 
-  <section class="stage ${displayMode ? 'is-display' : ''}">
+  <section class="stage ${displayMode ? 'is-display' : ''} ${hostMode ? 'is-host' : ''}">
     <div class="stage-copy">
-      <p class="eyebrow">THE ROOM IS SAYING</p>
+      <p class="eyebrow">${hostMode ? 'HOST PREVIEW' : 'THE ROOM IS SAYING'}</p>
       <h1 data-dominant-label>Waiting for a pulse</h1>
       <p class="stage-note" data-stage-note>Tap a signal. Watch the room move.</p>
     </div>
-    <div class="meter" role="img" aria-label="Room pulse distribution" data-meter-label>
-      <div class="meter-segment spark" data-meter="spark"><span>SPARK</span><strong data-count="spark">0</strong></div>
-      <div class="meter-segment curious" data-meter="curious"><span>CURIOUS</span><strong data-count="curious">0</strong></div>
-      <div class="meter-segment stuck" data-meter="stuck"><span>STUCK</span><strong data-count="stuck">0</strong></div>
+    <div class="meter-wrap">
+      <div class="meter" role="img" aria-label="Room pulse distribution" data-meter-label>
+        <div class="meter-segment spark" data-meter="spark"><span>SPARK</span><strong data-count="spark">0</strong></div>
+        <div class="meter-segment curious" data-meter="curious"><span>CURIOUS</span><strong data-count="curious">0</strong></div>
+        <div class="meter-segment stuck" data-meter="stuck"><span>STUCK</span><strong data-count="stuck">0</strong></div>
+      </div>
+      <div class="results-curtain" data-results-curtain hidden><span>RESULTS HELD</span><strong>The room is still responding.</strong></div>
     </div>
     <div class="ticker" aria-live="polite" data-ticker>No signals yet · be first</div>
     <aside class="display-join" ${displayMode ? '' : 'hidden'}>
@@ -48,13 +74,13 @@ app.innerHTML = `
     </aside>
   </section>
 
-  <section class="control-deck" ${displayMode ? 'hidden' : ''}>
+  <section class="control-deck" ${displayMode || hostMode ? 'hidden' : ''}>
     <div class="prompt-block">
       <p class="eyebrow">YOUR SIGNAL</p>
-      <h2>Where are you right now?</h2>
+      <h2 data-question>${DEFAULT_QUESTION}</h2>
     </div>
     <form id="pulse-actions" class="pulse-form">
-      <fieldset>
+      <fieldset data-pulse-fieldset>
         <legend class="sr-only">Choose one reaction</legend>
         <div class="pulse-grid">
           ${Object.entries(MOODS).map(([key, mood]) => `
@@ -81,49 +107,125 @@ app.innerHTML = `
     </aside>
   </section>
 
+  <section class="host-deck" id="host-controls" ${hostMode ? '' : 'hidden'}>
+    <div class="host-heading">
+      <div><p class="eyebrow">CONTROL THE ROOM</p><h2>Host console</h2></div>
+      <p data-host-summary>Unlock to change the live room.</p>
+    </div>
+    <form class="host-auth" data-host-auth ${hostAuthorized ? 'hidden' : ''}>
+      <label><span>Private host code</span><input type="password" name="hostCode" minlength="8" maxlength="128" autocomplete="current-password" required /></label>
+      <button class="host-primary" type="submit">${store.roomExists ? 'Unlock host controls' : 'Create this room'}</button>
+      <p role="status" data-host-auth-status>The code stays in this browser session and is sent only to the protected room action.</p>
+    </form>
+    <div class="host-controls" data-host-controls ${hostAuthorized ? '' : 'hidden'}>
+      <form class="question-control" data-question-form>
+        <label><span>Live question</span><input name="question" maxlength="140" required /></label>
+        <button class="host-primary" type="submit">Update question</button>
+      </form>
+      <div class="host-action-grid">
+        <button type="button" data-host-action="results">Hide results</button>
+        <button type="button" data-host-action="accepting">Pause responses</button>
+        <button type="button" data-host-action="seed">Reload demo pulses</button>
+        <button type="button" data-host-action="clear" class="danger">Clear all pulses</button>
+      </div>
+      <div class="host-links">
+        <a href="${displayUrl.href}" target="_blank" rel="noopener">Open presentation display ↗</a>
+        <button class="text-button" type="button" data-copy>Copy participant link</button>
+      </div>
+      <p class="form-status" role="status" data-host-status>Host controls ready.</p>
+    </div>
+  </section>
+
   <footer class="footer">
     <span><b data-total>0</b> pulses in this room</span>
     <div class="footer-actions">
-      <button type="button" data-demo ${displayMode ? '' : 'hidden'}>Add demo pulse</button>
+      <button type="button" data-demo ${displayMode && store.mode === 'demo' ? '' : 'hidden'}>Add demo pulse</button>
       <a href="${displayMode ? participantUrl.href : displayUrl.href}">${displayMode ? 'Participant view' : 'Open display view'} ↗</a>
     </div>
   </footer>
 `
 
 document.querySelectorAll('[data-qr]').forEach((canvas) => {
-  QRCode.toCanvas(canvas, participantUrl.href, {
-    width: 168,
-    margin: 1,
-    color: { dark: '#120f18ff', light: '#f7f2e8ff' },
-  }).catch(() => {})
+  QRCode.toCanvas(canvas, participantUrl.href, { width: 168, margin: 1, color: { dark: '#120f18ff', light: '#f7f2e8ff' } }).catch(() => {})
 })
+
+function setPulsePending(pending) {
+  document.querySelectorAll('[data-pulse]').forEach((button) => { button.disabled = pending })
+  const input = document.querySelector('input[name="message"]')
+  if (input) input.disabled = pending
+}
 
 document.querySelectorAll('[data-pulse]').forEach((button) => {
   button.addEventListener('click', async () => {
     const status = document.querySelector('[data-form-status]')
     const message = document.querySelector('input[name="message"]').value.trim()
     status.textContent = 'Sending your signal…'
-    const pulseButtons = [...document.querySelectorAll('[data-pulse]')]
-    pulseButtons.forEach((pulseButton) => { pulseButton.disabled = true })
+    setPulsePending(true)
     try {
       await store.submit({ mood: button.dataset.pulse, message })
       status.textContent = `${MOODS[button.dataset.pulse].label} sent. The room moved.`
       document.querySelector('input[name="message"]').value = ''
     } catch (error) {
       status.textContent = error?.message || 'Signal missed. Try again.'
-    } finally {
-      pulseButtons.forEach((pulseButton) => { pulseButton.disabled = false })
-    }
+    } finally { setPulsePending(false) }
   })
 })
 
 document.querySelector('[data-demo]')?.addEventListener('click', () => store.injectDemoPulse())
-document.querySelector('[data-copy]')?.addEventListener('click', async (event) => {
-  await navigator.clipboard.writeText(participantUrl.href)
-  event.currentTarget.textContent = 'Invite link copied'
+document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', async (event) => {
+  try { await navigator.clipboard.writeText(participantUrl.href); event.currentTarget.textContent = 'Invite link copied' }
+  catch { event.currentTarget.textContent = participantUrl.href }
+}))
+
+const authForm = document.querySelector('[data-host-auth]')
+authForm?.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  const status = document.querySelector('[data-host-auth-status]')
+  const code = new FormData(authForm).get('hostCode')?.toString() || ''
+  status.textContent = store.roomExists ? 'Checking host code…' : 'Creating room…'
+  try {
+    if (store.roomExists) await store.authorizeHost(code)
+    else await store.createRoom(code, DEFAULT_QUESTION)
+    activeHostCode = code
+    sessionStorage.setItem(hostKey, code)
+    hostAuthorized = true
+    authForm.hidden = true
+    document.querySelector('[data-host-controls]').hidden = false
+    status.textContent = 'Host controls unlocked.'
+    render(store.getSnapshot())
+  } catch (error) { status.textContent = error?.message || 'Host authorization failed.' }
 })
 
+document.querySelector('[data-question-form]')?.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  await runHostAction('Updating question…', () => store.updateQuestion(new FormData(event.currentTarget).get('question'), activeHostCode))
+})
+
+document.querySelectorAll('[data-host-action]').forEach((button) => button.addEventListener('click', async () => {
+  const snapshot = store.getSnapshot()
+  const actions = {
+    results: ['Updating result visibility…', () => store.setResultsVisible(!snapshot.room.resultsVisible, activeHostCode)],
+    accepting: ['Updating response gate…', () => store.setAcceptingPulses(!snapshot.room.acceptingPulses, activeHostCode)],
+    seed: ['Loading demo pulses…', () => store.resetDemo(activeHostCode)],
+    clear: ['Clearing the room…', () => store.clearPulses(activeHostCode)],
+  }
+  const [label, action] = actions[button.dataset.hostAction]
+  await runHostAction(label, action)
+}))
+
+async function runHostAction(label, action) {
+  const status = document.querySelector('[data-host-status]')
+  const buttons = [...document.querySelectorAll('[data-host-controls] button')]
+  status.textContent = label
+  buttons.forEach((button) => { button.disabled = true })
+  try { await action(); status.textContent = 'Room updated.' }
+  catch (error) { status.textContent = error?.message || 'The room did not update.' }
+  finally { buttons.forEach((button) => { button.disabled = false }) }
+}
+
 function render(snapshot) {
+  const { room } = snapshot
+  const concealResults = !room.resultsVisible && !hostMode
   const total = Math.max(snapshot.total, 1)
   for (const key of Object.keys(MOODS)) {
     const count = snapshot.counts[key] || 0
@@ -131,12 +233,39 @@ function render(snapshot) {
     document.querySelector(`[data-meter="${key}"]`).style.setProperty('--share', `${Math.max((count / total) * 100, snapshot.total ? 8 : 33.333)}%`)
   }
   document.querySelector('[data-total]').textContent = snapshot.total
-  document.querySelector('[data-meter-label]').setAttribute('aria-label', `Room pulse distribution: ${snapshot.counts.spark} spark, ${snapshot.counts.curious} curious, ${snapshot.counts.stuck} stuck`)
+  document.querySelector('[data-meter-label]').setAttribute('aria-label', concealResults ? 'Room pulse results are held by the host' : `Room pulse distribution: ${snapshot.counts.spark} spark, ${snapshot.counts.curious} curious, ${snapshot.counts.stuck} stuck`)
+  document.querySelector('[data-meter-label]').setAttribute('aria-hidden', concealResults ? 'true' : 'false')
+  document.querySelector('[data-results-curtain]').hidden = !concealResults
   const dominant = Object.keys(MOODS).sort((a, b) => snapshot.counts[b] - snapshot.counts[a])[0]
-  document.querySelector('[data-dominant-label]').textContent = snapshot.total ? `${MOODS[dominant].label} is leading` : 'Waiting for a pulse'
+  document.querySelector('[data-dominant-label]').textContent = concealResults ? 'The signal is building' : (snapshot.total ? `${MOODS[dominant].label} is leading` : 'Waiting for a pulse')
   document.querySelector('[data-stage-note]').textContent = snapshot.total ? `${snapshot.total} ${snapshot.total === 1 ? 'person has' : 'people have'} moved the room.` : 'Tap a signal. Watch the room move.'
-  document.querySelector('[data-ticker]').textContent = snapshot.latest?.message || (snapshot.latest ? `New ${MOODS[snapshot.latest.mood].label.toLowerCase()} signal received` : 'No signals yet · be first')
+  document.querySelector('[data-ticker]').textContent = concealResults ? 'Results will appear when the host reveals them.' : (snapshot.latest?.message || (snapshot.latest ? `New ${MOODS[snapshot.latest.mood].label.toLowerCase()} signal received` : 'No signals yet · be first'))
+  document.querySelector('[data-question]')?.replaceChildren(room.question)
+  const questionInput = document.querySelector('input[name="question"]')
+  if (questionInput && document.activeElement !== questionInput) questionInput.value = room.question
+  const statusText = store.mode === 'demo' ? 'DEMO SIGNAL' : String(store.connectionStatus || 'connecting').toUpperCase()
+  document.querySelector('[data-mode]').textContent = statusText
+  const statusMark = document.querySelector('[data-status-mark]')
+  statusMark.className = `status-mark ${store.mode === 'demo' ? 'is-demo' : (store.connectionStatus === 'live' ? 'is-live' : 'is-connecting')}`
+  document.querySelector('[data-pulse-fieldset]')?.toggleAttribute('disabled', !room.acceptingPulses || !store.roomExists)
+  const formStatus = document.querySelector('[data-form-status]')
+  if (formStatus && !room.acceptingPulses) formStatus.textContent = 'The host has paused responses.'
+  if (formStatus && !store.roomExists) formStatus.textContent = `Room “${store.roomCode}” has not been created yet.`
+  document.querySelector('[data-host-summary]')?.replaceChildren(`${snapshot.total} pulses · results ${room.resultsVisible ? 'shown' : 'held'} · responses ${room.acceptingPulses ? 'open' : 'paused'}`)
+  const resultsButton = document.querySelector('[data-host-action="results"]')
+  if (resultsButton) resultsButton.textContent = room.resultsVisible ? 'Hide results' : 'Reveal results'
+  const acceptingButton = document.querySelector('[data-host-action="accepting"]')
+  if (acceptingButton) acceptingButton.textContent = room.acceptingPulses ? 'Pause responses' : 'Reopen responses'
   document.body.dataset.dominant = snapshot.total ? dominant : 'idle'
+}
+
+if (hostMode && activeHostCode && !hostAuthorized && store.roomExists) {
+  store.authorizeHost(activeHostCode).then(() => {
+    hostAuthorized = true
+    authForm.hidden = true
+    document.querySelector('[data-host-controls]').hidden = false
+    render(store.getSnapshot())
+  }).catch(() => sessionStorage.removeItem(hostKey))
 }
 
 store.subscribe(render)

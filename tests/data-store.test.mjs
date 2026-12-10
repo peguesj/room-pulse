@@ -35,7 +35,9 @@ test("demo store seeds, publishes, persists, and validates pulses", async () => 
   });
 
   assert.equal(store.mode, "demo");
+  assert.equal(store.roomExists, true);
   assert.equal(store.getSnapshot().total, 4);
+  assert.equal(store.getSnapshot().room.question, "Where are you right now?");
   let observed = 0;
   const unsubscribe = store.subscribe((snapshot) => {
     observed = snapshot.total;
@@ -50,6 +52,19 @@ test("demo store seeds, publishes, persists, and validates pulses", async () => 
   const restored = await createPulseStore({ env: {}, storage, broadcastFactory: null, roomCode: "test-room" });
   assert.equal(restored.getSnapshot().total, 5);
   assert.equal(PULSE_OPTIONS.length, 3);
+
+  await store.updateQuestion("What needs another beat?");
+  assert.equal(store.getSnapshot().room.question, "What needs another beat?");
+  await store.setResultsVisible(false);
+  assert.equal(store.getSnapshot().room.resultsVisible, false);
+  await store.setAcceptingPulses(false);
+  await assert.rejects(() => store.submit({ mood: "spark" }), /paused/);
+  await store.setAcceptingPulses(true);
+  await store.clearPulses();
+  assert.equal(store.getSnapshot().total, 0);
+  await store.resetDemo();
+  assert.equal(store.getSnapshot().total, 4);
+  assert.equal(store.getSnapshot().room.resultsVisible, true);
 
   unsubscribe();
   await store.destroy();
