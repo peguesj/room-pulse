@@ -1,6 +1,6 @@
 {
   "schema": "room-pulse.production-acceptance/1",
-  "observedAt": "2026-12-10T21:42:39.958Z",
+  "observedAt": "2026-12-10T21:52:13.167Z",
   "origin": "https://pulse.lgtm.build/",
   "status": "passed",
   "backend": "supabase-staging.vantage.3vs.io",
@@ -23,6 +23,7 @@
   "artifacts": {
     "atlas/": 200,
     "builder-day/": 200,
+    "builder-day/participants/": 200,
     "field-operations/room-pulse-field-operations.ipynb": 200,
     "artifacts/idfw/artifact-manifest.json": 200
   },

@@ -26,7 +26,7 @@ const certificate = await new Promise((resolve, reject) => {
 })
 if (!certificate.authorized || certificate.subject !== origin.hostname) throw new Error(`TLS identity mismatch: ${JSON.stringify(certificate)}`)
 
-const paths = ['/', '/atlas/', '/builder-day/', '/artifacts/idfw/artifact-manifest.json', '/field-operations/room-pulse-field-operations.ipynb']
+const paths = ['/', '/atlas/', '/builder-day/', '/builder-day/participants/', '/artifacts/idfw/artifact-manifest.json', '/field-operations/room-pulse-field-operations.ipynb']
 const endpoints = []
 for (const path of paths) {
   const response = await fetch(new URL(path, origin), { redirect: 'error' })

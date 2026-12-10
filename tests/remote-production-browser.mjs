@@ -89,7 +89,7 @@ await display.screenshot({ path: fileURLToPath(new URL('display-live.png', evide
 await participant.screenshot({ path: fileURLToPath(new URL('participant-live.png', evidenceUrl)), fullPage: true })
 
 const artifactChecks = {}
-for (const path of ['atlas/', 'builder-day/', 'field-operations/room-pulse-field-operations.ipynb', 'artifacts/idfw/artifact-manifest.json']) {
+for (const path of ['atlas/', 'builder-day/', 'builder-day/participants/', 'field-operations/room-pulse-field-operations.ipynb', 'artifacts/idfw/artifact-manifest.json']) {
   const response = await context.request.get(new URL(path, origin).href)
   artifactChecks[path] = response.status()
   if (!response.ok()) throw new Error(`${path} returned ${response.status()}`)

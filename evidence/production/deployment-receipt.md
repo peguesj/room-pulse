@@ -3,9 +3,9 @@
 - Observed: 2026-12-10 16:14 America/New_York
 - Public app: https://pulse.lgtm.build/
 - Runtime owner: Plesk on `3vs-do` (`68.183.24.135`)
-- Source commit: `417ac686b7bb`
-- Built artifact digest: `73330f30f0e82c85b27e5a8976a313fff8910d018f10ac9485a0e605b18b340d`
-- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/417ac686b7bb-73330f30f0e8`
+- Source commit: `289d568f9a15`
+- Built artifact digest: `650fcdb34a0397ceb7fd33a56fa574c7dd63e59523a84ed777037d772e283e30`
+- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/289d568f9a15-650fcdb34a03`
 - Supabase endpoint: `https://supabase-staging.vantage.3vs.io`
 - Qualifying features: Database and Realtime; RLS and protected host RPCs are also active.
 - Realtime DELETE migration: `3bd211a81740d9f489889c0b7bdca9f08730b5bb5dd283cb8e948b101d1608f6`
@@ -15,6 +15,7 @@
 - Production observability receipt: `evidence/production/observability.json` — process, endpoint, and Supabase telemetry axes passed independently.
 - Production security receipt: `evidence/production/security.json` — private verifier reads, invalid host RPCs, and direct anonymous mutations were denied without changing room state; rejected UI authorization kept controls hidden.
 - Automated audience rehearsal: `evidence/production/automated-audience-rehearsal.json` — three simulated listeners exercised all four speaker beats while seed and participant provenance remained distinct. Human rehearsal remains separately pending.
+- Active participant guide: `https://pulse.lgtm.build/builder-day/participants/` — role-specific cues for speaker, four guest roles, and display observer.
 - Published companion artifacts: Visual Atlas, IDFW manifest, and field-operations notebook — HTTP 200.
 - TLS, HTTP-to-HTTPS routing, CSP, frame denial, MIME sniffing denial, and no-store HTML caching were observed on the public origin.
 - No private host code, service-role key, or DNS credential is recorded in this receipt or the client bundle.

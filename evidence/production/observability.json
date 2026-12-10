@@ -1,11 +1,11 @@
 {
   "schema": "room-pulse.production-observability/1",
-  "observedAt": "2026-12-10T21:42:43.343Z",
+  "observedAt": "2026-12-10T21:52:17.027Z",
   "status": "passed",
   "axes": {
     "process": {
       "host": "3vs-do",
-      "release": "/var/www/vhosts/fullsend.lgtm.build/pulse-releases/417ac686b7bb-73330f30f0e8",
+      "release": "/var/www/vhosts/fullsend.lgtm.build/pulse-releases/289d568f9a15-650fcdb34a03",
       "containers": [
         {
           "name": "/vws-supabase-db",
@@ -56,6 +56,12 @@
         },
         {
           "path": "/builder-day/",
+          "status": 200,
+          "contentType": "text/html",
+          "cacheControl": "no-store"
+        },
+        {
+          "path": "/builder-day/participants/",
           "status": 200,
           "contentType": "text/html",
           "cacheControl": "no-store"
