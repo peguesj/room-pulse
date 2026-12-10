@@ -25,7 +25,9 @@ body[data-dominant='spark'] .signal-field { background: radial-gradient(circle a
 body[data-dominant='stuck'] .signal-field { background: radial-gradient(circle at 65% 35%, var(--stuck), transparent 25%); }
 .topline, .footer { min-height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 4vw, 64px); border-bottom: 1px solid var(--line); font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
 .wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #6effa2; box-shadow: 0 0 0 5px rgba(110,255,162,.12); animation: ping 2s infinite; }
+.status-mark { width: 8px; height: 8px; display: inline-block; }
+.status-mark.is-live { border-radius: 50%; background: #6effa2; box-shadow: 0 0 0 5px rgba(110,255,162,.12); animation: ping 2s infinite; }
+.status-mark.is-demo { background: var(--curious); transform: rotate(45deg); }
 .room-meta { display: flex; gap: 18px; align-items: center; }
 .mode-badge { padding: 7px 9px; border: 1px solid var(--line); border-radius: 999px; }
 .stage { min-height: 52vh; padding: clamp(40px, 7vw, 100px) clamp(18px, 4vw, 64px) 34px; display: grid; grid-template-columns: minmax(260px, .7fr) minmax(420px, 1.3fr); gap: clamp(30px, 6vw, 100px); align-items: end; border-bottom: 1px solid var(--line); }
@@ -45,6 +47,11 @@ h2 { font-size: clamp(28px, 3vw, 48px); line-height: .98; letter-spacing: -.045e
 .meter-segment.curious { background: var(--curious); }
 .meter-segment.stuck { background: var(--stuck); }
 .ticker { grid-column: 1 / -1; padding-top: 18px; font: 400 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; border-top: 1px solid var(--line); color: rgba(244,241,232,.72); }
+.display-join { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.display-join div { display: grid; gap: 8px; }
+.display-join span { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; color: rgba(244,241,232,.62); }
+.display-join strong { font-size: clamp(22px, 3vw, 42px); letter-spacing: -.04em; }
+.display-join canvas { width: 132px; height: 132px; border: 7px solid var(--paper); background: var(--paper); }
 .control-deck { padding: clamp(50px, 8vw, 110px) clamp(18px, 4vw, 64px); display: grid; grid-template-columns: .65fr 1.35fr; gap: clamp(40px, 8vw, 120px); }
 .pulse-form fieldset { border: 0; padding: 0; margin: 0; }
 .pulse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -73,7 +80,8 @@ h2 { font-size: clamp(28px, 3vw, 48px); line-height: .98; letter-spacing: -.045e
 
 @media (max-width: 760px) {
   .topline { min-height: 60px; }
-  .room-meta > span:first-child { display: none; }
+  .room-meta { gap: 8px; }
+  .room-meta > span:first-child { font-size: 9px; }
   .stage { grid-template-columns: 1fr; min-height: auto; }
   h1 { font-size: clamp(52px, 17vw, 76px); }
   .meter { height: 280px; }
