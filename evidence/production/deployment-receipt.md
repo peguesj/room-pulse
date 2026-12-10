@@ -3,13 +3,15 @@
 - Observed: 2026-12-10 16:14 America/New_York
 - Public app: https://pulse.lgtm.build/
 - Runtime owner: Plesk on `3vs-do` (`68.183.24.135`)
-- Source commit: `ad7c28b449afab969333e3c2600194a546a01a15`
-- Built artifact digest: `1b935fee167d15fc421426b4c87b945eaf82792f1fa724a82e66a80d433a984e`
-- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/ad7c28b449af-d58pending`
+- Source commit: `415db92a4e12`
+- Built artifact digest: `dec301c128804a0d335172d0f36d99a3f825b71f2cf0ab17e80d611e8ffe6485`
+- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/415db92a4e12-dec301c12880`
 - Supabase endpoint: `https://supabase-staging.vantage.3vs.io`
 - Qualifying features: Database and Realtime; RLS and protected host RPCs are also active.
 - Realtime DELETE migration: `3bd211a81740d9f489889c0b7bdca9f08730b5bb5dd283cb8e948b101d1608f6`
 - Production browser acceptance: `evidence/production/acceptance.json` — passed.
+- Production responsive/accessibility audit: `evidence/production/quality.json` — passed across mobile participant, desktop participant, wide display, and mobile host authentication.
+- Production observability receipt: `evidence/production/observability.json` — process, endpoint, and Supabase telemetry axes passed independently.
 - Published companion artifacts: Visual Atlas, IDFW manifest, and field-operations notebook — HTTP 200.
 - TLS, HTTP-to-HTTPS routing, CSP, frame denial, MIME sniffing denial, and no-store HTML caching were observed on the public origin.
 - No private host code, service-role key, or DNS credential is recorded in this receipt or the client bundle.

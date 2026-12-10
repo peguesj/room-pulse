@@ -1,0 +1,88 @@
+{
+  "schema": "room-pulse.production-observability/1",
+  "observedAt": "2026-12-10T21:19:13.559Z",
+  "status": "passed",
+  "axes": {
+    "process": {
+      "host": "3vs-do",
+      "release": "/var/www/vhosts/fullsend.lgtm.build/pulse-releases/415db92a4e12-dec301c12880",
+      "containers": [
+        {
+          "name": "/vws-supabase-db",
+          "status": "running",
+          "health": "healthy"
+        },
+        {
+          "name": "/vws-supabase-gateway",
+          "status": "running",
+          "health": "healthy"
+        },
+        {
+          "name": "/vws-supabase-rest",
+          "status": "running",
+          "health": "healthy"
+        },
+        {
+          "name": "/realtime-dev.vws-supabase-realtime",
+          "status": "running",
+          "health": "healthy"
+        }
+      ]
+    },
+    "endpoint": {
+      "origin": "https://pulse.lgtm.build/",
+      "addresses": [
+        "68.183.24.135"
+      ],
+      "certificate": {
+        "subject": "pulse.lgtm.build",
+        "issuer": "Let's Encrypt",
+        "validFrom": "Dec 10 20:06:30 2026 GMT",
+        "validTo": "Mar 10 20:06:29 2027 GMT",
+        "authorized": true
+      },
+      "endpoints": [
+        {
+          "path": "/",
+          "status": 200,
+          "contentType": "text/html",
+          "cacheControl": "no-store"
+        },
+        {
+          "path": "/atlas/",
+          "status": 200,
+          "contentType": "text/html",
+          "cacheControl": "no-store"
+        },
+        {
+          "path": "/artifacts/idfw/artifact-manifest.json",
+          "status": 200,
+          "contentType": "application/json",
+          "cacheControl": null
+        },
+        {
+          "path": "/field-operations/room-pulse-field-operations.ipynb",
+          "status": 200,
+          "contentType": "application/octet-stream",
+          "cacheControl": null
+        }
+      ],
+      "requiredSecurityHeaders": [
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "permissions-policy"
+      ]
+    },
+    "telemetry": {
+      "supabaseOrigin": "https://supabase-staging.vantage.3vs.io",
+      "publicRoomReadStatus": 200,
+      "publicRoomRows": 1,
+      "realtimePublicationTables": 2,
+      "rowLevelPolicies": 3,
+      "pulsesReplicaIdentity": "f",
+      "realtimeBrowserEvidence": "evidence/production/acceptance.json"
+    }
+  },
+  "secretsRecorded": false
+}

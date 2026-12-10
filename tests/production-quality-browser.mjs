@@ -74,7 +74,8 @@ async function inspect({ name, url, viewport, reducedMotion = 'no-preference' })
   let reducedMotionDuration = null
   if (reducedMotion === 'reduce') {
     reducedMotionDuration = await page.locator('.status-mark').evaluate((element) => getComputedStyle(element).animationDuration)
-    if (!['0s', '0.00001s'].includes(reducedMotionDuration)) throw new Error(`${name}: reduced motion was not honored (${reducedMotionDuration})`)
+    const seconds = reducedMotionDuration.endsWith('ms') ? Number.parseFloat(reducedMotionDuration) / 1000 : Number.parseFloat(reducedMotionDuration)
+    if (!Number.isFinite(seconds) || seconds > 0.001) throw new Error(`${name}: reduced motion was not honored (${reducedMotionDuration})`)
   }
 
   results.push({ name, url, viewport, reducedMotion, reducedMotionDuration, focused, audit })

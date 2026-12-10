@@ -1,0 +1,128 @@
+{
+  "schema": "room-pulse.production-quality/1",
+  "observedAt": "2026-12-10T21:18:46.925Z",
+  "origin": "https://pulse.lgtm.build/",
+  "status": "passed",
+  "checks": [
+    "mobile and desktop responsive layout",
+    "no horizontal overflow",
+    "named interactive controls",
+    "24px minimum targets",
+    "unique IDs",
+    "landmarks and heading",
+    "live status regions",
+    "visible keyboard focus",
+    "reduced motion",
+    "zero browser errors or bad responses"
+  ],
+  "surfaces": [
+    {
+      "name": "participant-mobile",
+      "url": "https://pulse.lgtm.build/?room=builder-day",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reducedMotion": "no-preference",
+      "reducedMotionDuration": null,
+      "focused": {
+        "tag": "A",
+        "text": "Skip to reactions",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto"
+      },
+      "audit": {
+        "title": "Room Pulse",
+        "lang": "en",
+        "mainCount": 1,
+        "h1Count": 1,
+        "liveRegions": 4,
+        "unnamed": [],
+        "tooSmall": [],
+        "duplicateIds": [],
+        "horizontalOverflow": 0
+      }
+    },
+    {
+      "name": "participant-desktop",
+      "url": "https://pulse.lgtm.build/?room=builder-day",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "reducedMotion": "no-preference",
+      "reducedMotionDuration": null,
+      "focused": {
+        "tag": "A",
+        "text": "Skip to reactions",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto"
+      },
+      "audit": {
+        "title": "Room Pulse",
+        "lang": "en",
+        "mainCount": 1,
+        "h1Count": 1,
+        "liveRegions": 4,
+        "unnamed": [],
+        "tooSmall": [],
+        "duplicateIds": [],
+        "horizontalOverflow": 0
+      }
+    },
+    {
+      "name": "display-wide",
+      "url": "https://pulse.lgtm.build/?room=builder-day&view=display",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "reducedMotion": "reduce",
+      "reducedMotionDuration": "1e-05s",
+      "focused": {
+        "tag": "A",
+        "text": "ROOM / PULSE",
+        "outlineWidth": "3px",
+        "outlineStyle": "auto"
+      },
+      "audit": {
+        "title": "Room Pulse",
+        "lang": "en",
+        "mainCount": 1,
+        "h1Count": 1,
+        "liveRegions": 4,
+        "unnamed": [],
+        "tooSmall": [],
+        "duplicateIds": [],
+        "horizontalOverflow": 0
+      }
+    },
+    {
+      "name": "host-auth-mobile",
+      "url": "https://pulse.lgtm.build/?room=builder-day&view=host",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reducedMotion": "no-preference",
+      "reducedMotionDuration": null,
+      "focused": {
+        "tag": "A",
+        "text": "ROOM / PULSE",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto"
+      },
+      "audit": {
+        "title": "Room Pulse",
+        "lang": "en",
+        "mainCount": 1,
+        "h1Count": 1,
+        "liveRegions": 4,
+        "unnamed": [],
+        "tooSmall": [],
+        "duplicateIds": [],
+        "horizontalOverflow": 0
+      }
+    }
+  ]
+}
