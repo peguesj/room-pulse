@@ -1,7 +1,7 @@
 {
   "schema": "room-pulse.notebook-execution/1",
   "notebook": "output/jupyter-notebook/room-pulse-field-operations.ipynb",
-  "executedAt": "2026-12-10T21:00:03Z",
+  "executedAt": "2026-12-10T21:21:00Z",
   "runner": "Python 3 sequential code-cell execution",
   "workingDirectory": "/Volumes/Untitled 2/Developer/builder-day-full-send",
   "codeCells": 5,
@@ -13,8 +13,14 @@
     "rigNodes": 12,
     "productBrowserStatus": "passed",
     "idfwArtifactCount": 6,
-    "gateCountsAtExecution": {"pending": 10},
-    "deploymentReceiptPresent": false
+    "gateCountsAtExecution": {"passed": 9, "pending": 1},
+    "deploymentReceiptPresent": true,
+    "productionStatuses": {
+      "acceptance": "passed",
+      "quality": "passed",
+      "observability": "passed",
+      "security": "passed"
+    }
   },
-  "qualification": "The notebook will report newer gate and deployment evidence when those local evidence files are updated and it is rerun."
+  "qualification": "All five code cells executed locally without network calls, mutations, or credential reads. The only pending gate at execution was the externally owned Fullsend Shooting Range release candidate."
 }
