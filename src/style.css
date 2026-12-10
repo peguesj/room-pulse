@@ -103,7 +103,7 @@ h2 { font-size: clamp(28px, 3vw, 48px); line-height: .98; letter-spacing: -.045e
 .host-links a { text-decoration: none; border-bottom: 1px solid currentColor; }
 .text-button, .footer button { border: 0; border-bottom: 1px solid currentColor; padding: 5px 0; background: none; color: var(--paper); cursor: pointer; }
 .footer { border-top: 1px solid var(--line); border-bottom: 0; }
-.footer-actions { display: flex; align-items: center; gap: 22px; }
+.footer-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px 22px; }
 .footer a { text-decoration: none; }
 @keyframes ping { 50% { box-shadow: 0 0 0 9px rgba(110,255,162,0); } }
 

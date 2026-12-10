@@ -151,6 +151,9 @@ app.innerHTML = `
     <span><b data-total>0</b> pulses in this room</span>
     <div class="footer-actions">
       <button type="button" data-demo ${displayMode && store.mode === 'demo' ? '' : 'hidden'}>Add demo pulse</button>
+      <a href="./atlas/">Visual Atlas ↗</a>
+      <a href="./field-operations/room-pulse-field-operations.ipynb" download>Field Ops notebook ↓</a>
+      <a href="./artifacts/idfw/artifact-manifest.json">IDFW artifacts ↗</a>
       <a href="${displayMode ? participantUrl.href : displayUrl.href}">${displayMode ? 'Participant view' : 'Open display view'} ↗</a>
     </div>
   </footer>
