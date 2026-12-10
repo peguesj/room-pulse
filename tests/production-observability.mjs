@@ -7,8 +7,10 @@ import { writeFile } from 'node:fs/promises'
 const exec = promisify(execFile)
 const origin = new URL(process.env.ROOM_PULSE_ORIGIN || 'https://pulse.lgtm.build/')
 const supabaseOrigin = new URL(process.env.ROOM_PULSE_SUPABASE_URL || 'https://supabase-staging.vantage.3vs.io')
+const expectedRelease = process.env.ROOM_PULSE_EXPECTED_RELEASE
 const anonKey = process.env.ROOM_PULSE_SUPABASE_ANON_KEY
 if (!anonKey) throw new Error('ROOM_PULSE_SUPABASE_ANON_KEY is required but is never recorded')
+if (!expectedRelease || !/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(expectedRelease)) throw new Error('ROOM_PULSE_EXPECTED_RELEASE is required')
 
 const addresses = await resolve4(origin.hostname)
 if (!addresses.includes('68.183.24.135')) throw new Error(`unexpected production address: ${addresses.join(', ')}`)
@@ -54,7 +56,7 @@ const containers = lines.map((line) => {
   const [name, status, health] = line.split('|')
   return { name, status, health }
 })
-if (!release.includes('/pulse-releases/415db92a4e12-dec301c12880')) throw new Error(`unexpected release: ${release}`)
+if (!release.endsWith(`/pulse-releases/${expectedRelease}`)) throw new Error(`unexpected release: ${release}`)
 if (containers.some(({ status, health }) => status !== 'running' || !['healthy', 'not-configured'].includes(health))) throw new Error(`unhealthy container state: ${JSON.stringify(containers)}`)
 if (database[0] !== '2' || Number(database[1]) < 3 || database[2] !== 'f') throw new Error(`database telemetry mismatch: ${database.join('|')}`)
 

@@ -3,9 +3,9 @@
 - Observed: 2026-12-10 16:14 America/New_York
 - Public app: https://pulse.lgtm.build/
 - Runtime owner: Plesk on `3vs-do` (`68.183.24.135`)
-- Source commit: `415db92a4e12`
-- Built artifact digest: `dec301c128804a0d335172d0f36d99a3f825b71f2cf0ab17e80d611e8ffe6485`
-- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/415db92a4e12-dec301c12880`
+- Source commit: `6137d5b21767`
+- Built artifact digest: `b57f62a999627e20043f38dd05b610a63ceeeefedd08ea2949510218ccd5dbe4`
+- Immutable release: `/var/www/vhosts/fullsend.lgtm.build/pulse-releases/6137d5b21767-b57f62a99962`
 - Supabase endpoint: `https://supabase-staging.vantage.3vs.io`
 - Qualifying features: Database and Realtime; RLS and protected host RPCs are also active.
 - Realtime DELETE migration: `3bd211a81740d9f489889c0b7bdca9f08730b5bb5dd283cb8e948b101d1608f6`

@@ -1,6 +1,6 @@
 {
   "schema": "room-pulse.production-security/1",
-  "observedAt": "2026-12-10T21:20:40.825Z",
+  "observedAt": "2026-12-10T21:26:23.954Z",
   "status": "passed",
   "origin": "https://pulse.lgtm.build/",
   "supabaseOrigin": "https://supabase-staging.vantage.3vs.io",

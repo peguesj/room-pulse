@@ -1,11 +1,11 @@
 {
   "schema": "room-pulse.production-observability/1",
-  "observedAt": "2026-12-10T21:19:13.559Z",
+  "observedAt": "2026-12-10T21:26:19.440Z",
   "status": "passed",
   "axes": {
     "process": {
       "host": "3vs-do",
-      "release": "/var/www/vhosts/fullsend.lgtm.build/pulse-releases/415db92a4e12-dec301c12880",
+      "release": "/var/www/vhosts/fullsend.lgtm.build/pulse-releases/6137d5b21767-b57f62a99962",
       "containers": [
         {
           "name": "/vws-supabase-db",
